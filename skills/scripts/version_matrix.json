@@ -1,0 +1,794 @@
+{
+  "schema": 1,
+  "verified_on": "2026-11-29",
+  "scope_note": "只收录能读到官方正文或官方表格的条目。读不到、页面互相矛盾、或需要发行说明才能定论的，一律写 unknown/null，由 version_check.py 输出「待确认」，不许用相邻版本推。v5.134.0：G2 V3.3 拆成 g2_v33_st32 / g2_v33_sr24 两条 profile——两个型号参数页不同，一条 profile 装不下，SR24 的 40 KB 曾被挤成 null。",
+  "sources": {
+    "S5149": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5149.html",
+      "title": "S7-200 SMART 软件与固件兼容性",
+      "page_date": "2026-11-09",
+      "kind": "official-table"
+    },
+    "S4050": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_4050.html",
+      "title": "S7-200 SMART G2 V3.2 新功能概述",
+      "kind": "official-text"
+    },
+    "S5619": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5619.html",
+      "title": "S7-200 SMART G2 V3.3 新功能概述",
+      "kind": "official-text"
+    },
+    "S5620": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5620.html",
+      "title": "S7-200 SMART G2 V3.3 SR24 技术参数",
+      "kind": "official-text"
+    },
+    "S4026": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_4026.html",
+      "title": "S7-200 SMART G2 V3.1 新功能与迁移",
+      "kind": "official-text"
+    },
+    "S5485": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5485.html",
+      "title": "S7-200 SMART V2.8 / V3.0 / G2 V3.2 硬件对比",
+      "kind": "official-table"
+    },
+    "S567": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_567.html",
+      "title": "S7-200 SMART PROFINET 通信",
+      "kind": "official-text"
+    },
+    "S5589": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5589.html",
+      "title": "S7-200 SMART G2 PROFINET 通信移植",
+      "page_date": "2026-09-30",
+      "kind": "official-text"
+    },
+    "S4074": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_4074.html",
+      "title": "S7-200 SMART 运动控制资源",
+      "kind": "official-text"
+    },
+    "S3829": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_3829.html",
+      "title": "S7-200 SMART Trace 功能",
+      "kind": "official-text"
+    },
+    "S3778": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_3778.html",
+      "title": "S7-200 SMART V3.0 PLC 安全设置与访问级别",
+      "kind": "official-text"
+    },
+    "S132": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_132.html",
+      "title": "STEP 7-Micro/WIN SMART 软件下载",
+      "kind": "official-download"
+    },
+    "TECH": {
+      "url": "references/official-techniques.md",
+      "title": "包内官方专题核实记录（保持区上限、PID 回路数等）",
+      "kind": "internal-digest"
+    },
+    "S94": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_94.html",
+      "title": "S7-200 SMART V2.8 版本新增加功能",
+      "kind": "official-text"
+    },
+    "S465": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_465.html",
+      "title": "S7-200 SMART PID 功能介绍",
+      "kind": "official-text"
+    },
+    "S_HSC": {
+      "url": "https://www.ad.siemens.com.cn/productportal/Prods/s7-200-smart-portal/200SmartTop/function/hsc/HSC.htm",
+      "title": "S7-200 SMART 高速计数器",
+      "kind": "official-text"
+    },
+    "S5486": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5486.html",
+      "title": "S7-200 SMART G2 PID 移植（传统 8 路 / G2 16 路）",
+      "kind": "official-text",
+      "page_date": "2026-07-31"
+    },
+    "S134": {
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_134.html",
+      "title": "通过软件更新固件",
+      "page_date": "2026-01-04",
+      "kind": "official-text"
+    }
+  },
+  "devices": [
+    {
+      "id": "v2_aa0",
+      "short": "V2 -0AA0",
+      "order": 1,
+      "generation": "V2",
+      "label": "S7-200 SMART 传统型（ST/SR20/30/40/60，尾号 -0AA0）",
+      "order_codes": [
+        "6ES7288-1ST20-0AA0",
+        "6ES7288-1ST30-0AA0",
+        "6ES7288-1ST40-0AA0",
+        "6ES7288-1ST60-0AA0",
+        "6ES7288-1SR20-0AA0",
+        "6ES7288-1SR30-0AA0",
+        "6ES7288-1SR40-0AA0",
+        "6ES7288-1SR60-0AA0"
+      ],
+      "software_max": "V2.8",
+      "firmware_max": "V2.5.1",
+      "software_floor": "V2.0",
+      "migratable_to_v3": false,
+      "source": "S5149",
+      "evidence": "official-table",
+      "note": "尾号 -0AA0 的 ST/SR20/30/40/60。与 -0AA1 只差固件上限，不能互换结论。"
+    },
+    {
+      "id": "v2_aa1",
+      "short": "V2 -0AA1",
+      "order": 2,
+      "generation": "V2",
+      "label": "S7-200 SMART 传统型（ST/SR20/30/40/60，尾号 -0AA1）",
+      "order_codes": [
+        "6ES7288-1ST20-0AA1",
+        "6ES7288-1ST30-0AA1",
+        "6ES7288-1ST40-0AA1",
+        "6ES7288-1ST60-0AA1",
+        "6ES7288-1SR20-0AA1",
+        "6ES7288-1SR30-0AA1",
+        "6ES7288-1SR40-0AA1",
+        "6ES7288-1SR60-0AA1"
+      ],
+      "software_max": "V2.8",
+      "firmware_max": "V2.8.2.1",
+      "software_floor": "V2.0",
+      "migratable_to_v3": true,
+      "source": "S5149",
+      "evidence": "official-table",
+      "note": "固件上限比 -0AA0 高，软件上限相同。CR40/CR60 -0AA1 在兼容矩阵里重复出现且固件列写成 V2.3 / V2.2.3，属官方页面冲突，查询时给「待确认」。"
+    },
+    {
+      "id": "g1_v30",
+      "short": "G1 V3.0",
+      "order": 3,
+      "generation": "G1 V3.0",
+      "label": "S7-200 SMART V3.0（ST40/SR40/ST60/SR60，尾号 -0AA2）",
+      "order_codes": [
+        "6ES7288-1ST40-0AA2",
+        "6ES7288-1SR40-0AA2",
+        "6ES7288-1ST60-0AA2",
+        "6ES7288-1SR60-0AA2"
+      ],
+      "software_max": "V3.2",
+      "firmware_max": "V3.0.1",
+      "software_floor": "V3.0",
+      "migratable_to_v3": true,
+      "source": "S5149",
+      "evidence": "official-table",
+      "note": "V3 软件、G1 硬件。下载页出现 V3.3.0.1 安装包，但兼容矩阵给 -0AA2 的软件上限是 V3.2，两者不一致，问「能不能升到 V3.3」必须答待确认。"
+    },
+    {
+      "id": "g2_v31",
+      "short": "G2 V3.1",
+      "order": 4,
+      "generation": "G2 V3.1",
+      "label": "S7-200 SMART G2（V3.1 组态，迁移默认落到 ST32）",
+      "order_codes": [
+        "6ES7288-1ST32-0AA0"
+      ],
+      "software_max": "V3.1",
+      "firmware_max": "V3.1",
+      "software_floor": "V3.1",
+      "migratable_to_v3": true,
+      "source": "S4026",
+      "evidence": "official-text",
+      "note": "V3.1 可从 V2.8 / V3.0 迁移；原 CPU 默认迁移成 ST32，同名信号板保留、无同名信号板则配置清除。这一代的多数功能页没逐条列，故大量条目为 unknown。"
+    },
+    {
+      "id": "g2_v32",
+      "short": "G2 V3.2",
+      "order": 5,
+      "generation": "G2 V3.2",
+      "label": "S7-200 SMART G2（V3.2）",
+      "order_codes": [
+        "6ES7288-1ST32-0AA0"
+      ],
+      "software_max": "V3.2",
+      "firmware_max": "V3.2",
+      "software_floor": "V3.1",
+      "migratable_to_v3": true,
+      "source": "S4050",
+      "evidence": "official-text",
+      "note": "V3.2 概述明确「不支持 IRT 轴组」；新增 UDT/FB/变量表导入导出、项目打包、RUN 模式编辑。不能把 V3.3 的轴组结论回填到这一代。"
+    },
+    {
+      "id": "g2_v33_st32",
+      "short": "G2 V3.3 ST32",
+      "order": 6,
+      "generation": "G2 V3.3",
+      "label": "S7-200 SMART G2 V3.3（ST32，晶体管输出）",
+      "order_codes": [
+        "6ES7288-1ST32-0AA0"
+      ],
+      "software_max": "V3.3",
+      "firmware_max": "V3.3",
+      "software_floor": "V3.1",
+      "migratable_to_v3": true,
+      "source": "S5149",
+      "evidence": "official-table",
+      "note": "G2 ST32 的 V3.3 技术参数沿用 V3.2 页（S5620 末尾原话「ST32 V3.3版本技术参数请参考V3.2」）。支持 V3.3 的 IRT 轴组与 I/O 变量表导入。"
+    },
+    {
+      "id": "g2_v33_sr24",
+      "short": "G2 V3.3 SR24",
+      "order": 7,
+      "generation": "G2 V3.3",
+      "label": "S7-200 SMART G2 V3.3（SR24，继电器输出）",
+      "order_codes": [
+        "6ES7288-1SR24-0AA0"
+      ],
+      "software_max": "V3.3",
+      "firmware_max": "V3.3",
+      "software_floor": "V3.1",
+      "migratable_to_v3": true,
+      "source": "S5620",
+      "evidence": "official-text",
+      "note": "SR24 是 V3.3 新增的继电器输出机型：板载 16 DI / 8 继电器 DO、保持区 40 KB、V 区 100 KB、程序 120 KB、HSC 8×200 kHz、PID 16 路、扩展模块 16 个。继电器输出不能做 PTO/PWM，PTO 轴为 0（inferred）。"
+    }
+  ],
+  "features": {
+    "profinet_io_controller": {
+      "label": "PROFINET IO 控制器",
+      "since": "v2_aa0",
+      "status": {
+        "v2_aa0": "yes",
+        "v2_aa1": "yes",
+        "g1_v30": "yes",
+        "g2_v31": "yes",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S567",
+      "note": "官方原文：从软件与固件 V2.4 起，标准型 ST/SR 支持 IO 控制器。PROFINET 不是 V3 新增功能。"
+    },
+    "profinet_i_device": {
+      "label": "PROFINET 智能设备（I-device）",
+      "since": "v2_aa0",
+      "status": {
+        "v2_aa0": "yes",
+        "v2_aa1": "yes",
+        "g1_v30": "yes",
+        "g2_v31": "yes",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S567",
+      "note": "官方原文：从 V2.5 起支持作智能设备。上限各代不同，设备数与过程映像地址按目标版本查。"
+    },
+    "data_log": {
+      "label": "数据日志",
+      "since": "v2_aa0",
+      "status": {
+        "v2_aa0": "yes",
+        "v2_aa1": "yes",
+        "g1_v30": "yes",
+        "g2_v31": "yes",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "TECH",
+      "note": "传统数据日志从固件 V2.0 已有，不是 V3 新功能。"
+    },
+    "variable_table_import": {
+      "label": "变量表 / UDT / FB 接口导入导出",
+      "since": "g2_v32",
+      "status": {
+        "v2_aa0": "no",
+        "v2_aa1": "no",
+        "g1_v30": "no",
+        "g2_v31": "unknown",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S4050",
+      "note": "V3.2 起才有原生导入导出。V3.1 是否具备未读到逐条说明，按 unknown 处理，不要顺手回填。"
+    },
+    "io_variable_table_import": {
+      "label": "I/O 变量表原生导入",
+      "since": "g2_v33_st32",
+      "status": {
+        "v2_aa0": "no",
+        "v2_aa1": "no",
+        "g1_v30": "no",
+        "g2_v31": "unknown",
+        "g2_v32": "no",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S5619",
+      "note": "V3.3 明确新增 I/O 变量表导入。V3.2 只有变量表导入导出，没有这一条，点表工作流不能按 V3.3 讲。"
+    },
+    "irt_axis_group": {
+      "label": "IRT 轴组（笛卡尔坐标系 + 直线/圆弧插补）",
+      "since": "g2_v33_st32",
+      "status": {
+        "v2_aa0": "no",
+        "v2_aa1": "no",
+        "g1_v30": "no",
+        "g2_v31": "unknown",
+        "g2_v32": "no",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S4050|S5619",
+      "note": "关键分界：V3.2 概述明确不支持 IRT 轴组；V3.3 概述确认 ST32/SR24 在对应固件下支持。两代结论相反，必须分开断言。轴数与同步限制也不能跨代照搬。",
+      "claim": "motion.irt_axis_group"
+    },
+    "trace_1ms": {
+      "label": "Trace 1 ms 采样周期",
+      "since": "g2_v33_st32",
+      "status": {
+        "v2_aa0": "unknown",
+        "v2_aa1": "unknown",
+        "g1_v30": "unknown",
+        "g2_v31": "unknown",
+        "g2_v32": "unknown",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S3829",
+      "note": "V3.3 起界面可选 1 ms 周期并用 1 ms 定时器采。旧版本的实际最小周期未逐版核实。"
+    },
+    "trace_storage_card": {
+      "label": "存储卡轨迹（脱机记录）",
+      "since": "g2_v33_st32",
+      "status": {
+        "v2_aa0": "no",
+        "v2_aa1": "no",
+        "g1_v30": "unknown",
+        "g2_v31": "unknown",
+        "g2_v32": "unknown",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S3829",
+      "note": "V3.3 有存储卡轨迹，但限制很多（2D 合成模式下部分功能失效等），能开不等于能按预期采样。"
+    },
+    "hsc_8": {
+      "label": "8 路高速计数器",
+      "since": "g2_v33_st32",
+      "status": {
+        "v2_aa0": "unknown",
+        "v2_aa1": "unknown",
+        "g1_v30": "unknown",
+        "g2_v31": "unknown",
+        "g2_v32": "unknown",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S5620",
+      "note": "该数字只归 V3.3 的 SR24 页。G2 V3.2 的 HSC6/7 与本地编码器轴互斥，属于另一条限制。",
+      "claim": "spec.sr24.hsc"
+    },
+    "putget_server_required": {
+      "label": "S7 服务器需显式启用「Put/Get 服务器」",
+      "since": "g1_v30",
+      "status": {
+        "v2_aa0": "no",
+        "v2_aa1": "no",
+        "g1_v30": "yes",
+        "g2_v31": "yes",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S3778",
+      "note": "官方口径：CPU V3.0 及以后固件作为服务器做 S7 通信必须启用，且默认禁用。位置在「工具 → 安全 → PLC 安全设置 → 通信设置」，不在系统块。"
+    },
+    "access_control": {
+      "label": "PLC 访问控制 / 用户管理",
+      "since": "g1_v30",
+      "status": {
+        "v2_aa0": "no",
+        "v2_aa1": "no",
+        "g1_v30": "yes",
+        "g2_v31": "yes",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S3778",
+      "note": "V3 起工程里存访问控制配置，打开工程可能弹登录。禁用访问控制等于拆掉门锁，现场建议至少保留读取权限。"
+    },
+    "project_package": {
+      "label": "项目打包 / RUN 模式编辑",
+      "since": "g2_v32",
+      "status": {
+        "v2_aa0": "no",
+        "v2_aa1": "no",
+        "g1_v30": "unknown",
+        "g2_v31": "unknown",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "S4050",
+      "note": "V3.2 起列入新功能。V3.0 是否具备未逐条核实。"
+    },
+    "retain_area_config": {
+      "label": "系统块保持范围组态",
+      "since": "v2_aa0",
+      "status": {
+        "v2_aa0": "yes",
+        "v2_aa1": "yes",
+        "g1_v30": "yes",
+        "g2_v31": "yes",
+        "g2_v32": "yes",
+        "g2_v33_st32": "yes",
+        "g2_v33_sr24": "yes"
+      },
+      "source": "TECH",
+      "note": "各代都有，但上限与可选范围不同，见 limits.retain_area_kb。默认一个保持区都没定义。"
+    }
+  },
+  "limits": {
+    "retain_area_kb": {
+      "label": "保持区上限（KB）",
+      "unit": "KB",
+      "values": {
+        "v2_aa0": 10,
+        "v2_aa1": 12,
+        "g1_v30": 40,
+        "g2_v31": null,
+        "g2_v32": null,
+        "g2_v33_st32": null,
+        "g2_v33_sr24": 40
+      },
+      "source": "TECH|S5620",
+      "note": "按固件分三档：V2.7 及以下 10 KB、V2.8 12 KB、V3.0 40 KB；G2 的 SR24 官方另写「保持存储区 最大40KB」（S5620）。上限可能大于 V 区本身，实际可用取两者的小值。",
+      "claim": "spec.sr24.retain_area_kb",
+      "evidence": {
+        "g2_v33_sr24": "official",
+        "v2_aa0": "official",
+        "v2_aa1": "official",
+        "g1_v30": "official"
+      },
+      "notes": {
+        "g2_v33_st32": "ST32 的 V3.3 参数沿用 V3.2 页，本轮没读到逐字数字，所以这一格是 null（待确认）——别拿 SR24 的 40 KB 顶上来。"
+      }
+    },
+    "sm_symbols": {
+      "label": "系统符号（SM 区）条数",
+      "unit": "条",
+      "values": {
+        "v2_aa0": 279,
+        "v2_aa1": 279,
+        "g1_v30": 389,
+        "g2_v31": 448,
+        "g2_v32": 448,
+        "g2_v33_st32": 448,
+        "g2_v33_sr24": 448
+      },
+      "source": "TECH",
+      "note": "V2 ⊂ G1 ⊂ G2，新版只增不减；所以「手册里有、我的 CPU 不认」是正常现象。",
+      "evidence": {
+        "v2_aa0": "official",
+        "v2_aa1": "official",
+        "g1_v30": "official",
+        "g2_v31": "official",
+        "g2_v32": "official",
+        "g2_v33_st32": "official",
+        "g2_v33_sr24": "official"
+      }
+    },
+    "expansion_modules": {
+      "label": "可扩展模块数",
+      "unit": "个",
+      "values": {
+        "v2_aa0": 6,
+        "v2_aa1": 6,
+        "g1_v30": 8,
+        "g2_v31": 16,
+        "g2_v32": 16,
+        "g2_v33_st32": 16,
+        "g2_v33_sr24": 16
+      },
+      "source": "S5485|S5620",
+      "note": "个数是硬件属性，不是固件门槛：V2 6+1、V3.0 8+2、G2 16+2（S5485 硬件对比 / S4050 / S4074）。G2 从 V3.1 起就是 16，所以 V3.1 也填 16——这不是从 V3.2 那一格推的，是 G2 硬件本身。V3.3 的 SR24 同为 16（S5620 逐字）。别和 5V 供电表混：供电表 G2 只读到 V3.3（SR24 1680 mA），那是另一本账。",
+      "claim": "spec.sr24.expansion",
+      "evidence": {
+        "v2_aa0": "official",
+        "v2_aa1": "official",
+        "g1_v30": "official",
+        "g2_v31": "official",
+        "g2_v33_sr24": "official",
+        "g2_v32": "official",
+        "g2_v33_st32": "official"
+      }
+    },
+    "pid_loops": {
+      "label": "PID 回路数",
+      "unit": "路",
+      "values": {
+        "v2_aa0": 8,
+        "v2_aa1": 16,
+        "g1_v30": null,
+        "g2_v31": null,
+        "g2_v32": 16,
+        "g2_v33_st32": 16,
+        "g2_v33_sr24": 16
+      },
+      "source": "S94|S465|S5486|TECH|S5620",
+      "note": "分界是固件不是型号：官方「V2.8 及以上 16 个、低于 V2.8 8 个」，而 V2.8 只有 -0AA1 能升（S94 受影响型号只列了 -0AA1），所以 -0AA0 是 8、-0AA1 是 16。G2 的 16 另有 S5486 逐字「S7-200 SMART G2 与 S7-200 SMART一样，支持16路PID控制」。G1 V3.0 与 G2 V3.1 仍标待确认：S5486 是 V3.2 那一版页面，往回套到 V3.1 属跨版外推，别把 8 安到它们头上，也别拿 V3.2 的 16 直接顶上去。",
+      "claim": "spec.sr24.pid_loops",
+      "evidence": {
+        "v2_aa0": "official",
+        "v2_aa1": "official",
+        "g2_v32": "official",
+        "g2_v33_st32": "official",
+        "g2_v33_sr24": "official"
+      }
+    },
+    "profinet_io_devices": {
+      "label": "PROFINET 可接 IO 设备数",
+      "unit": "台",
+      "values": {
+        "v2_aa0": 8,
+        "v2_aa1": 8,
+        "g1_v30": 8,
+        "g2_v31": null,
+        "g2_v32": 10,
+        "g2_v33_st32": 10,
+        "g2_v33_sr24": 10
+      },
+      "source": "S567|S5620|S5589",
+      "note": "传统 ST/SR 为 1～8 号设备；G2 V3.2 与 V3.3 为 10 台。S5589 另写 IRT 伺服轴最多 8 路，两句分开写、未说是否相加，本矩阵只记 RT 设备台数。不能拿旧的 8 直接套 G2。",
+      "claim": "spec.sr24.comm",
+      "evidence": {
+        "v2_aa0": "official",
+        "v2_aa1": "official",
+        "g1_v30": "official",
+        "g2_v32": "official",
+        "g2_v33_st32": "official",
+        "g2_v33_sr24": "official"
+      }
+    },
+    "pto_axes": {
+      "label": "PTO 轴数上限",
+      "unit": "轴",
+      "values": {
+        "v2_aa0": null,
+        "v2_aa1": null,
+        "g1_v30": null,
+        "g2_v31": null,
+        "g2_v32": 5,
+        "g2_v33_st32": 5,
+        "g2_v33_sr24": 0
+      },
+      "source": "S4074|TECH",
+      "claim": {
+        "g2_v32": "motion.pto_axes",
+        "g2_v33_st32": "motion.pto_axes",
+        "g2_v33_sr24": "spec.sr24.pto_axes"
+      },
+      "note": "分机型给：晶体管输出机型（ST）5 轴；继电器输出机型（SR）官方没写 PTO，按 references/pto-check.md「继电器输出不支持脉冲输出」推为 0。同一行的两头来源不同，别拿一边推另一边。",
+      "evidence": {
+        "g2_v32": "official",
+        "g2_v33_st32": "official",
+        "g2_v33_sr24": "inferred"
+      },
+      "notes": {
+        "g2_v32": "G2 V3.2 运动资源页写 PTO 轴最多 5，限定「晶体管输出机型」。",
+        "g2_v33_st32": "V3.3 的 ST32 沿用 V3.2 运动资源页的 5 轴（同一硬件口径，本包没读到 V3.3 逐字页，所以按 V3.2 那一版标注）。",
+        "g2_v33_sr24": "SR24 是继电器输出，官方未写 PTO，按 references/pto-check.md「继电器输出不支持脉冲输出」推为 0，标 inferred。"
+      }
+    },
+    "onboard_do_type": {
+      "label": "板载数字量输出类型",
+      "unit": "",
+      "values": {
+        "v2_aa0": null,
+        "v2_aa1": null,
+        "g1_v30": null,
+        "g2_v31": "transistor",
+        "g2_v32": "transistor",
+        "g2_v33_st32": "transistor",
+        "g2_v33_sr24": "relay"
+      },
+      "source": "S5620|TECH",
+      "claim": "spec.sr24.onboard_io",
+      "note": "输出类型是**型号属性，不是代属性**：ST 前缀是晶体管、SR 前缀是继电器（CR 也是继电器）。V2 与 V3.0 的档案把 ST/SR 合在一条 profile 里（`ST/SR20/30/40/60`），一条 profile 给不出一个值——所以那三格不写死，按你查的订货号前缀定。继电器是干触点（5–30 V DC / 5–250 V AC，每点 2 A），不能做 PTO/PWM，也不计入晶体管点数额度。",
+      "evidence": {
+        "g2_v33_sr24": "official",
+        "g2_v31": "official",
+        "g2_v32": "official",
+        "g2_v33_st32": "official"
+      },
+      "notes": {
+        "g2_v33_sr24": "SR24 的 8 点输出是继电器干触点（5–30 V DC / 5–250 V AC，每点 2 A）；继电器不能做 PTO/PWM，PTO 轴数按 0 算。"
+      },
+      "derive": {
+        "from": "order_code_model",
+        "map": {
+          "ST": "transistor",
+          "SR": "relay",
+          "CR": "relay"
+        },
+        "note": "按订货号前缀定：ST 是晶体管输出、SR / CR 是继电器输出。这条规则对 ST/SR 合在一条档案里的 V2 与 V3.0 尤其要紧——档案给不出一个值，前缀给得出。"
+      }
+    },
+    "v_data_kb": {
+      "label": "数据存储区 V（KB）",
+      "unit": "KB",
+      "values": {
+        "v2_aa0": null,
+        "v2_aa1": null,
+        "g1_v30": null,
+        "g2_v31": null,
+        "g2_v32": null,
+        "g2_v33_st32": null,
+        "g2_v33_sr24": 100
+      },
+      "source": "S5620",
+      "claim": "spec.sr24.v_data_kb",
+      "note": "只读到 SR24 的官方数字（100 KB）；ST32 的 V3.3 参数沿用 V3.2 页，本轮未逐字核对，留 null。",
+      "evidence": {
+        "g2_v33_sr24": "official"
+      }
+    },
+    "program_kb": {
+      "label": "程序存储区（KB）",
+      "unit": "KB",
+      "values": {
+        "v2_aa0": null,
+        "v2_aa1": null,
+        "g1_v30": null,
+        "g2_v31": null,
+        "g2_v32": null,
+        "g2_v33_st32": null,
+        "g2_v33_sr24": 120
+      },
+      "source": "S5620",
+      "claim": "spec.sr24.program_kb",
+      "note": "SR24 官方写程序存储区 120 KB、用户定义区域 896 KB。",
+      "evidence": {
+        "g2_v33_sr24": "official"
+      }
+    },
+    "onboard_di": {
+      "label": "板载数字量输入点数",
+      "unit": "点",
+      "values": {
+        "v2_aa0": null,
+        "v2_aa1": null,
+        "g1_v30": null,
+        "g2_v31": null,
+        "g2_v32": null,
+        "g2_v33_st32": 16,
+        "g2_v33_sr24": 16
+      },
+      "source": "S5620|S4050|TECH",
+      "claim": "spec.sr24.onboard_io",
+      "note": "板载点数按型号定，不是按代定：逐字数字只读到 G2 V3.3 那两页；ST 系列的点数是从「本体最大扩展能力 272 = 本体 16 + 16×16」与命名规律反推的。",
+      "evidence": {
+        "g2_v33_sr24": "official",
+        "g2_v33_st32": "inferred"
+      },
+      "notes": {
+        "g2_v33_sr24": "官方逐字写 16 输入。",
+        "g2_v33_st32": "ST32 的 16 点官方没逐字写：从「272 = 本体 16 + 16×16」与 ST 系列命名规律（ST20=12+8、ST30=18+12、ST40=24+16、ST60=36+24）反推，标 inferred。",
+        "g2_v32": "G2 V3.2 的 CPU 是 ST32（32 点），所以是 16 输入 16 输出；这个 16 点同样是从 272 反推的，标 inferred。"
+      }
+    },
+    "onboard_do": {
+      "label": "板载数字量输出点数",
+      "unit": "点",
+      "values": {
+        "v2_aa0": null,
+        "v2_aa1": null,
+        "g1_v30": null,
+        "g2_v31": null,
+        "g2_v32": null,
+        "g2_v33_st32": 16,
+        "g2_v33_sr24": 8
+      },
+      "source": "S5620|S4050|TECH",
+      "claim": "spec.sr24.onboard_io",
+      "note": "板载点数按型号定，不是按代定：逐字数字只读到 G2 V3.3 那两页；ST 系列的点数是从「本体最大扩展能力 272 = 本体 16 + 16×16」与命名规律反推的。",
+      "evidence": {
+        "g2_v33_sr24": "official",
+        "g2_v33_st32": "inferred"
+      },
+      "notes": {
+        "g2_v33_sr24": "官方逐字写 8 输出（继电器）。",
+        "g2_v33_st32": "ST32 的 16 点官方没逐字写：从「272 = 本体 16 + 16×16」与 ST 系列命名规律（ST20=12+8、ST30=18+12、ST40=24+16、ST60=36+24）反推，标 inferred。",
+        "g2_v32": "G2 V3.2 的 CPU 是 ST32（32 点），所以是 16 输入 16 输出；这个 16 点同样是从 272 反推的，标 inferred。"
+      }
+    },
+    "hsc_channels": {
+      "label": "高速计数器路数",
+      "unit": "路",
+      "values": {
+        "v2_aa0": 6,
+        "v2_aa1": 6,
+        "g1_v30": 8,
+        "g2_v31": 8,
+        "g2_v32": 8,
+        "g2_v33_st32": 8,
+        "g2_v33_sr24": 8
+      },
+      "source": "S_HSC|S5620",
+      "claim": "spec.sr24.hsc",
+      "note": "路数按固件分档：V2.2 及以下 4 路、V2.3 起 6 路（标准型；其中 2 路只有 30 kHz）、V3.0 起 8 路。这里按每个机型的固件上限填：-0AA0 最高 V2.5.1、-0AA1 最高 V2.8.2.1，都已在 V2.3 之后，所以都是 6；若机器还跑在 V2.2 及以下则只有 4（用 hsc_check.py 按实际固件判）。G2 是 8 路，SR24 另有 S5620 逐字。路数不等于正交路数：6 路里 A/B 相只有 4 路（V2.3+ 标准型），别拿路数当编码器轴数。",
+      "evidence": {
+        "v2_aa0": "official",
+        "v2_aa1": "official",
+        "g1_v30": "official",
+        "g2_v31": "official",
+        "g2_v32": "official",
+        "g2_v33_st32": "official",
+        "g2_v33_sr24": "official"
+      }
+    },
+    "process_image_bits": {
+      "label": "过程映像区（位，输入/输出各）",
+      "unit": "位",
+      "values": {
+        "v2_aa0": null,
+        "v2_aa1": null,
+        "g1_v30": null,
+        "g2_v31": null,
+        "g2_v32": null,
+        "g2_v33_st32": null,
+        "g2_v33_sr24": 584
+      },
+      "source": "S5620",
+      "claim": "spec.sr24.process_image",
+      "note": "SR24 官方写 584 位输入 / 584 位输出、M 512 位（M0.0–M63.7）。",
+      "evidence": {
+        "g2_v33_sr24": "official"
+      }
+    }
+  },
+  "conflicts": [
+    {
+      "id": "CR40_CR60_AA1",
+      "order_codes": [
+        "6ES7288-1CR40-0AA1",
+        "6ES7288-1CR60-0AA1"
+      ],
+      "field": "firmware_max",
+      "problem": "同一页面把 CR40/CR60 -0AA1 分到两个分组，最高固件列写成 V2.3 与 V2.2.3；而《通过软件更新固件》明写这两款的固件只到 V2.2。",
+      "handling": "按待确认返回，不自动选一个补丁号。能定论的只有一条，且两条官方依据一致：这两款的固件上限在 V2.2 这一档（兼容矩阵的第二个分组写 V2.2.3，《通过软件更新固件》原话「CR40 和 CR60 的 CPU 固件版本只到 V2.2 版本」），所以「能不能升到 V2.3」可以直接答不能；具体是 V2.2.3 还是更早的补丁号要按铭牌，不推。",
+      "source": "S5149|S134"
+    },
+    {
+      "id": "V3301_vs_AA2",
+      "order_codes": [
+        "6ES7288-1ST40-0AA2",
+        "6ES7288-1SR40-0AA2",
+        "6ES7288-1ST60-0AA2",
+        "6ES7288-1SR60-0AA2"
+      ],
+      "field": "software_max",
+      "problem": "下载段出现 V3.3.0.1 安装包，而兼容矩阵给 -0AA2 的软件上限是 V3.2。",
+      "handling": "问「-0AA2 能不能用 V3.3 组态」返回待确认；V3.3.0.1 下载项不等于 V3.3.1 发行说明。",
+      "source": "S5149|S132"
+    },
+    {
+      "id": "V331_notes_upload",
+      "order_codes": [
+        "6ES7288-1ST32-0AA0",
+        "6ES7288-1SR24-0AA0"
+      ],
+      "field": "comment_roundtrip",
+      "problem": "论坛线索称 V3.3.1 起符号与程序段注释可随程序上传下载，但未见官方发行说明确认。",
+      "handling": "不写入能力矩阵；问「注释能不能读回来」答待确认，并说明本机无 V3.3.1 样本。",
+      "source": "TECH"
+    }
+  ]
+}

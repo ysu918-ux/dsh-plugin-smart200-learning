@@ -1,0 +1,21 @@
+ORGANIZATION_BLOCK MAIN:OB1
+TITLE=真实工程风格：边沿/逻辑栈/电路块
+BEGIN
+Network 1
+LD     I0.2
+EU
+LPS
+AN     I0.3
+=      M0.0
+LRD
+A      T37
+=      M0.1
+LPP
+TON    T37, 20
+Network 2
+LD     I0.4
+ALD
+OLD
+NOT
+=      Q0.1
+END_ORGANIZATION_BLOCK

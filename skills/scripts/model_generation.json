@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "note": "型号 → 代际 → 引入固件。三态查询的唯一依据：①目录命中（按 fw 取 catalog）②未命中但知道引入版本（「fw < X 不存在；X 起可选」+ 订货号 + 替代方案）③未命中且引入版本未知（拒绝下结论，要求按官方样本核对）。",
+  "sources": {
+    "S5619": "https://www.ad.siemens.com.cn/download/materialaggregation_5619.html",
+    "S4026": "https://www.ad.siemens.com.cn/download/materialaggregation_4026.html"
+  },
+  "models": {
+    "DE16": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "QT16": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "AE04": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "AE08": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "AQ04": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "AM06": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "AR04": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "AT08": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "EM"
+    },
+    "CM01": {
+      "generation": "G2 V3.1",
+      "introduced_fw": "V3.1",
+      "in_g2": true,
+      "kind": "SB"
+    },
+    "AE01": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "SB",
+      "order": "6ES7288-5AE01-0AA1",
+      "alternative": "V3.2 的信号板只有 SB CM01（RS485/RS232）：模拟量输入改 EM AE04"
+    },
+    "BA01": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "SB",
+      "order": "6ES7288-5BA01-0AA1",
+      "alternative": "V3.2 没有电池板：保持靠超级电容 + 保持区组态"
+    },
+    "DT08": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "EM",
+      "order": "6ES7288-2DT08-0AA1",
+      "alternative": "V3.2 目录最小晶体管输出是 16 点：改 EM QT16，或把 8 点并到 QT16 的剩余点上"
+    },
+    "DE08": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "EM",
+      "order": "6ES7288-2DE08-0AA1",
+      "alternative": "V3.2 目录最小数字量输入是 16 点：改 EM DE16"
+    },
+    "AM03": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "EM",
+      "order": "6ES7288-3AM03-0AA1",
+      "alternative": "V3.2 目录的模拟量混合模块是 EM AM06（4 入 / 2 出），或拆成 AE04 + AQ04"
+    },
+    "AQ02": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "EM",
+      "order": "6ES7288-3AQ02-0AA1",
+      "alternative": "V3.2 目录的模拟量输出模块是 EM AQ04（4 点）"
+    },
+    "DT16": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "EM",
+      "order": "6ES7288-2DT16-0AA1",
+      "alternative": "V3.2 目录没有 8DI/8DO 混合模块：拆成 EM DE16（16 点输入）+ EM QT16（16 点输出）"
+    },
+    "DR08": {
+      "generation": "G2 V3.3",
+      "introduced_fw": "V3.3",
+      "in_g2": true,
+      "kind": "EM",
+      "order": "6ES7288-2DR08-0AA1",
+      "alternative": "V3.2 目录没有继电器输出模块：只能用 EM QT16 + 外部中间继电器"
+    },
+    "DR16": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "EM",
+      "alternative": "G2 目录里没有 16 点继电器模块：V3.3 起可用 2 × EM DR08（8 点继电器），V3.2 只能用晶体管 EM QT16 + 外部中间继电器"
+    },
+    "DR32": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "EM",
+      "alternative": "G2 目录里没有 32 点继电器模块：V3.3 起可用 4 × EM DR08，V3.2 只能用晶体管 EM QT16 + 外部中间继电器"
+    },
+    "DT32": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "EM",
+      "alternative": "G2 目录里没有 32 点模块：改 2 × EM QT16（16 点晶体管输出）"
+    },
+    "AR02": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "EM",
+      "alternative": "G2 的 RTD 模块是 EM AR04（4 点）"
+    },
+    "AT04": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "EM",
+      "alternative": "G2 的 TC 模块是 EM AT08（8 点，不是 4 点）"
+    },
+    "DP01": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "EM",
+      "alternative": "G2 目录里没有 PROFIBUS-DP 模块：G2 走 PROFINET（作 IO 控制器最多 10 台设备）"
+    },
+    "DT04": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "SB",
+      "alternative": "G2 的信号板只有 CM01（RS485/RS232）；V3.3 另有 SB AE01 / SB BA01，没有数字量信号板"
+    },
+    "AQ01": {
+      "generation": "V2（经典）",
+      "introduced_fw": null,
+      "in_g2": false,
+      "kind": "SB",
+      "alternative": "G2 没有模拟量输出信号板（信号板只有 CM01 通信板）：V3.2 起用 EM AQ04（4 点），V3.3 另有 EM AQ02 / AM03"
+    }
+  },
+  "unverified": {
+    "AQ01_SB": "SB AQ01 是否为 G2 V3.3 新增未证实（S5619 只列 SB AE01 / SB BA01）。未证实的东西不进目录，查询一律答「待确认」。"
+  }
+}

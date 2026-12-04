@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "fw": "V3.2",
+  "family": "g2",
+  "source_id": "S4026|S4050",
+  "source_url": "https://www.ad.siemens.com.cn/download/materialaggregation_4026.html",
+  "page_date": "2026-03-30",
+  "note": "G2 V3.1/V3.2 目录：8 款 EM + 1 款 SB。官方 G2 页只列这 9 个型号，没有继电器输出模块、没有 8 点模块、没有 32 点模块。",
+  "modules": {
+    "DE16": {"kind": "EM", "di": 16, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-2DE16-0AA1", "desc": "16 点数字量输入"},
+    "QT16": {"kind": "EM", "di": 0, "do": 16, "do_type": "transistor", "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-2QT16-0AA1", "desc": "16 点晶体管型数字量输出"},
+    "AE04": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 4, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-3AE04-0AA1", "desc": "4 点模拟量输入"},
+    "AE08": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 8, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-3AE08-0AA1", "desc": "8 点模拟量输入（原页误写「8数字量输入」）"},
+    "AQ04": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 4, "order": "6ES7288-3AQ04-0AA1", "desc": "4 点模拟量输出"},
+    "AM06": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 4, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 2, "order": "6ES7288-3AM06-0AA1", "desc": "4 点模拟量输入 / 2 点模拟量输出"},
+    "AR04": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 4, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-3AR04-0AA1", "desc": "RTD 4×16 位"},
+    "AT08": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 0, "ai_tc": 8, "aq_ui": 0, "order": "6ES7288-3AT08-0AA1", "desc": "TC 8×16 位"},
+    "CM01": {"kind": "SB", "di": 0, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-5CM01-0AA1", "desc": "RS485/RS232 信号板"}
+  }
+}

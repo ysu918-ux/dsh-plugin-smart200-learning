@@ -1,0 +1,27 @@
+Network 1 // G2 V3.2 新增沿指令：R_TRIG / F_TRIG 各带自己的边沿存储位
+LD     I0.0
+R_TRIG M0.0
+
+Network 2
+LD     I0.1
+F_TRIG M0.1
+
+Network 3 // IEC 定时器族（V3.2 新增）
+LD     I0.2
+IEC_TON T37, 100
+
+Network 4
+LD     I0.3
+IEC_TOF T38, 100
+
+Network 5 // 32 位计数器族（V3.2 新增，PV 可超 32767）
+LD     I0.4
+CTU_DINT C5, 100000
+
+Network 6
+LD     I0.5
+CTD_DINT C6, 100000
+
+Network 7
+LD     I0.6
+CTUD_DINT C7, 100000

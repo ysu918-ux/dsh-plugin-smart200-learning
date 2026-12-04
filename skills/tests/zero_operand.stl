@@ -1,0 +1,10 @@
+ORGANIZATION_BLOCK MAIN:OB1
+TITLE=PT/PV zero syntax probe
+BEGIN
+Network 1
+LD     SM0.0
+TON    T37, 0
+Network 2
+LD     SM0.0
+CTU    C5, 0
+END_ORGANIZATION_BLOCK

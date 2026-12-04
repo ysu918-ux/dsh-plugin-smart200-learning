@@ -1,0 +1,3043 @@
+{
+  "note": "两轴粗筛，不调用模型。正例判「包里有没有覆盖」：拿 references/ 的页名与一二级标题现算领域词表，命中 ≥1 个算覆盖；负例判「description 会不会误命中」：命中 ≥2 个 description 词就算像，负例出现即误判。已知局限：召回词表四千多个词偏松，几乎不会掉；精度这一轴才有牙。不能代替模型实跑，加载后仍需平台路由。 另有 30 条对抗集（group=adversarial）：模糊问法、G2/经典混问、V3.2/V3.3 混问。它们同样走两轴粗筛，但粗筛靠领域词命中，模糊问法本来就没有领域词——这组用例的价值是「人读一遍能不能答」，不是「粗筛能不能过」。",
+  "cases": [
+    {
+      "prompt": "2s 循环闪烁的梯形图怎么写",
+      "should_trigger": true,
+      "why": "基础定时器练习"
+    },
+    {
+      "prompt": "高速计数器数不准，编码器反馈对不上",
+      "should_trigger": true,
+      "why": "HSC与编码器"
+    },
+    {
+      "prompt": "GET/PUT 两台 200 SMART 怎么连，一台控制两台",
+      "should_trigger": true,
+      "why": "双端通信角色"
+    },
+    {
+      "prompt": "Modbus RTU 从站 40001 地址怎么映射，变频器读不到频率",
+      "should_trigger": true,
+      "why": "地址分层"
+    },
+    {
+      "prompt": "G2 运动控制走不动，MC_Power 怎么配置",
+      "should_trigger": true,
+      "why": "先确认G2目标与轴接口"
+    },
+    {
+      "prompt": "SHRB 指令做搅拌机顺序控制，帮我看下程序",
+      "should_trigger": true,
+      "why": "移位寄存器应用"
+    },
+    {
+      "prompt": "PID 温度控制一直震荡，参数怎么整定",
+      "should_trigger": true,
+      "why": "PID排错"
+    },
+    {
+      "prompt": "帮我找一个彩灯控制的练习例子",
+      "should_trigger": true,
+      "why": "本地练习索引"
+    },
+    {
+      "prompt": "S7-200 SMART G1 V3.0 与 G2 的订货号和软件固件兼容怎么查",
+      "should_trigger": true,
+      "why": "硬件版本矩阵"
+    },
+    {
+      "prompt": "Micro/WIN SMART V3.2 打开和工程迁移有什么区别",
+      "should_trigger": true,
+      "why": "目标变化核对"
+    },
+    {
+      "prompt": "S7-200 SMART V2.4 能做 PROFINET IO 控制器吗",
+      "should_trigger": true,
+      "why": "撤回V3新增"
+    },
+    {
+      "prompt": "G2 V3.2 PROFINET 为什么改用网络拓扑",
+      "should_trigger": true,
+      "why": "新旧组态流程"
+    },
+    {
+      "prompt": "SMART Modbus RTU 的 Done 为1是不是成功，Error怎么判断",
+      "should_trigger": true,
+      "why": "结果有效性"
+    },
+    {
+      "prompt": "S7-200 SMART MBUS_CTRL 需要 SM0.0 每扫描调用吗",
+      "should_trigger": true,
+      "why": "持续调用"
+    },
+    {
+      "prompt": "SMART 定时器 T37 的时基和完成触点怎么写",
+      "should_trigger": true,
+      "why": "不套TIA .Q"
+    },
+    {
+      "prompt": "S7-200 SMART PID 是8路还是16路，G2有何区别",
+      "should_trigger": true,
+      "why": "容量版本化"
+    },
+    {
+      "prompt": "SMART 官方 PID_SIM 能不能当无CPU的完整仿真器",
+      "should_trigger": true,
+      "why": "对象模型边界"
+    },
+    {
+      "prompt": "G2 V3.3 Trace 的任务数、采样和存储卡如何理解",
+      "should_trigger": true,
+      "why": "Trace取证与覆盖"
+    },
+    {
+      "prompt": "S7-200 SMART 数据日志上传会清除CPU记录吗",
+      "should_trigger": true,
+      "why": "上传副作用"
+    },
+    {
+      "prompt": "SMART 高速计数器的6.4微秒和6.4毫秒滤波为何不同",
+      "should_trigger": true,
+      "why": "单位与资源"
+    },
+    {
+      "prompt": "S7-200 SMART 用 nodes7 只读采集怎样建点表和质量标志",
+      "should_trigger": true,
+      "why": "通用库需SMART验证"
+    },
+    {
+      "prompt": "Node-RED 采集 SMART 点表用 diff 后如何判断断线和过期",
+      "should_trigger": true,
+      "why": "消息与质量分开"
+    },
+    {
+      "prompt": "SMART Modbus 用 PyModbus 和 mbpoll 的零基地址如何核对",
+      "should_trigger": true,
+      "why": "客户端地址约定"
+    },
+    {
+      "prompt": "S7-200 SMART 的464006可以直接作Modbus PDU地址吗",
+      "should_trigger": true,
+      "why": "六位库编号不是PDU"
+    },
+    {
+      "prompt": "SMART G2 V3.2 的16个轴是不是16个物理驱动",
+      "should_trigger": true,
+      "why": "总轴与物理资源区别"
+    },
+    {
+      "prompt": "SMART 高速计数 HSC6 HSC7 和编码器轴能同时用吗",
+      "should_trigger": true,
+      "why": "共享资源互斥"
+    },
+    {
+      "prompt": "SMART 模拟量4-20mA为什么从5530到27648",
+      "should_trigger": true,
+      "why": "传统模块编码与缩放"
+    },
+    {
+      "prompt": "S7-200 SMART AM06 的SMW104为0008H如何诊断",
+      "should_trigger": true,
+      "why": "报警字位字段"
+    },
+    {
+      "prompt": "SMART 中断 DISI 和DTCH是否都会清空队列",
+      "should_trigger": true,
+      "why": "中断语义区别"
+    },
+    {
+      "prompt": "SMART PID与定时中断同时使用SMB34会冲突吗",
+      "should_trigger": true,
+      "why": "库和中断资源所有权"
+    },
+    {
+      "prompt": "SMART 上位机 python-snap7 3.6.0 是否仍要原生DLL",
+      "should_trigger": true,
+      "why": "库版本与纯Python证据"
+    },
+    {
+      "prompt": "S7-200 SMART dsh-plc-decode可以解析smartlib吗",
+      "should_trigger": true,
+      "why": "第三方候选文档能力不当本机实测"
+    },
+    {
+      "prompt": "AI 工具能不能直接下载程序到 SMART，怎么评审写权限",
+      "should_trigger": true,
+      "why": "先只读后写与授权门"
+    },
+    {
+      "prompt": "第三方 MCP 工具说支持 SMART，要不要信，怎么标证据状态",
+      "should_trigger": true,
+      "why": "证据标签与试层级"
+    },
+    {
+      "prompt": "open-ppi-bridge 是给CPU214用的，能读我的SMART工程吗",
+      "should_trigger": true,
+      "why": "经典S7-200与SMART区分"
+    },
+    {
+      "prompt": "GitHub上两个第三方工具仓库的README一模一样，算不算独立来源",
+      "should_trigger": true,
+      "why": "镜像仓库不翻倍计数"
+    },
+    {
+      "prompt": "系统块里安全那一页选了 3 级，是不是就锁上了",
+      "should_trigger": true,
+      "why": "没下载密码就是 1 级"
+    },
+    {
+      "prompt": "密码明明设了，下载的时候软件还是提示权限不够",
+      "should_trigger": true,
+      "why": "级别与密码搭配、密码强度"
+    },
+    {
+      "prompt": "设成 4 级之后还能不能上传程序和在线监控",
+      "should_trigger": true,
+      "why": "4 级上传与程序状态是不允许"
+    },
+    {
+      "prompt": "4 级设完了想改回 1 级，提示要先删程序",
+      "should_trigger": true,
+      "why": "4 级两处锁死"
+    },
+    {
+      "prompt": "忘记系统块密码了，有没有办法解开",
+      "should_trigger": true,
+      "why": "忘记密码没有解密方法"
+    },
+    {
+      "prompt": "HMI 写 VW100 不报错但值不动，是不是通信写入限制圈小了",
+      "should_trigger": true,
+      "why": "通信写入限制范围"
+    },
+    {
+      "prompt": "密码长度够但软件不让下载，说强度不够",
+      "should_trigger": true,
+      "why": "四类字符缺一不可"
+    },
+    {
+      "prompt": "串口允许位勾上以后文本显示器不用密码就能改模式，这算不算漏洞",
+      "should_trigger": true,
+      "why": "串口允许位三种组合"
+    },
+    {
+      "prompt": "AC0 当指针用，编译能过但读出来是别的数",
+      "should_trigger": true,
+      "why": "指针只能存 AC1-AC3"
+    },
+    {
+      "prompt": "数据表前几个值是对的，后面开始乱",
+      "should_trigger": true,
+      "why": "步长与宽度不匹配或越界"
+    },
+    {
+      "prompt": "指针越界了为什么不报错，只是数不对",
+      "should_trigger": true,
+      "why": "越界读到隔壁变量"
+    },
+    {
+      "prompt": "配方表每个 5 字节，用双字读行不行",
+      "should_trigger": true,
+      "why": "宽度与步长要匹配、非 2 的幂宽度"
+    },
+    {
+      "prompt": "L 区到底能不能用指针",
+      "should_trigger": true,
+      "why": "L 能存指针但不能被指向"
+    },
+    {
+      "prompt": "MOVW 建指针和 MOVD 有什么区别",
+      "should_trigger": true,
+      "why": "建指针必须移动双字"
+    },
+    {
+      "prompt": "同一个 VD 既存指针又存数据会怎样",
+      "should_trigger": true,
+      "why": "指针被踩掉"
+    },
+    {
+      "prompt": "两个数据表共用一个指针变量，交替执行时值乱跳",
+      "should_trigger": true,
+      "why": "同一指针多表共用"
+    },
+    {
+      "prompt": "SMW98 读到 7 是什么意思，是错误代码吗",
+      "should_trigger": true,
+      "why": "SMW98 是次数不是位"
+    },
+    {
+      "prompt": "扩展模块时好时坏，组态查了几遍都没问题",
+      "should_trigger": true,
+      "why": "总线奇偶校验错指向物理层"
+    },
+    {
+      "prompt": "SM5.0 说没有 IO 错误，但 SMW100 有数",
+      "should_trigger": true,
+      "why": "全局位与局部读数矛盾"
+    },
+    {
+      "prompt": "SMW100 读出来 16391，这是什么报警",
+      "should_trigger": true,
+      "why": "报警字位域不是计数"
+    },
+    {
+      "prompt": "信号板 ID 到底读 SMB28 还是 SMB32",
+      "should_trigger": true,
+      "why": "信号板地址跨代迁移"
+    },
+    {
+      "prompt": "SB 电池板 Alarm 灯亮，读哪个报警字",
+      "should_trigger": true,
+      "why": "SMW102 与 SMB29"
+    },
+    {
+      "prompt": "SM5.1 置 1 了，是不是扩展模块坏了",
+      "should_trigger": true,
+      "why": "点数超了不是模块坏了"
+    },
+    {
+      "prompt": "没有插信号板，SB_Err 却有值",
+      "should_trigger": true,
+      "why": "SB_ID=0 说明表抄错行"
+    },
+    {
+      "prompt": "三菱 GX Works3 的定位指令怎么写",
+      "should_trigger": false,
+      "why": "其他品牌"
+    },
+    {
+      "prompt": "TIA 博途 V21 里 SCL 的 FB 怎么建",
+      "should_trigger": false,
+      "why": "TIA平台"
+    },
+    {
+      "prompt": "C 盘满了怎么清理",
+      "should_trigger": false,
+      "why": "系统维护"
+    },
+    {
+      "prompt": "把这份销售数据做成 Excel 透视表",
+      "should_trigger": false,
+      "why": "表格任务"
+    },
+    {
+      "prompt": "OpenPLC 怎么在树莓派上跑通用软PLC",
+      "should_trigger": false,
+      "why": "通用软PLC，非SMART"
+    },
+    {
+      "prompt": "博途 V21 里 WinCC 的画面模板怎么复用",
+      "should_trigger": false,
+      "why": "TIA平台HMI，非SMART"
+    },
+    {
+      "prompt": "两个第三方工具仓库46个文件的blob SHA全一致，镜像判定能否算独立来源",
+      "should_trigger": true,
+      "why": "镜像三级判定与禁止推断动机"
+    },
+    {
+      "prompt": "给我一份第三方MCP工具接入SMART工程的评审清单和报告模板",
+      "should_trigger": true,
+      "why": "六关执行清单与报告模板"
+    },
+    {
+      "prompt": "Python 的列表和元组有什么区别",
+      "should_trigger": false,
+      "why": "通用编程，非SMART工具评审"
+    },
+    {
+      "prompt": "S7-200 SMART 的 STL 文本想做静态检查，smart200-lint 的规则从哪来",
+      "should_trigger": true,
+      "why": "独立项目登记与规则一手来源"
+    },
+    {
+      "prompt": "Word 文档怎么设置页眉页脚",
+      "should_trigger": false,
+      "why": "办公软件操作，非SMART任务"
+    },
+    {
+      "prompt": "S7-200 SMART 能不能纯 CLI 导出 AWL，不打开 MicroWIN",
+      "should_trigger": true,
+      "why": "纯 CLI 边界分层回答"
+    },
+    {
+      "prompt": "smart200ctl check 是无头运行吗，报告里 pure_cli=false 什么意思",
+      "should_trigger": true,
+      "why": "CLI 外观与引擎自动化区分"
+    },
+    {
+      "prompt": "一条命令导出 SMART 工程并做 STL 静态检查，smart200ctl 怎么用",
+      "should_trigger": true,
+      "why": "包内工具入口"
+    },
+    {
+      "prompt": "Micro/WIN SMART 启动闪窗口，S7-200 SMART 做无界面导出能彻底消掉吗",
+      "should_trigger": true,
+      "why": "零闪现边界与钩子DLL不做"
+    },
+    {
+      "prompt": "PowerShell 怎么让记事本启动时隐藏窗口",
+      "should_trigger": false,
+      "why": "通用系统操作，非SMART任务"
+    },
+    {
+      "prompt": "smart200-lint 的规则在真实 S7-200 SMART 工程里命中过吗，怎么复现扫描",
+      "should_trigger": true,
+      "why": "真实工程命中统计与证据复现"
+    },
+    {
+      "prompt": "S7-200 SMART 批量扫描时，sweep_projects 和按文件名分类有什么区别",
+      "should_trigger": true,
+      "why": "两个扫描脚本分工"
+    },
+    {
+      "prompt": "GitHub 上有哪些 PLC AI 工具可以给 S7-200 SMART 技能当优化方向",
+      "should_trigger": true,
+      "why": "GitHub 工具盘点与证据核实"
+    },
+    {
+      "prompt": "smart200-lint 的规则没报警是不是说明程序没问题，能力限制在哪",
+      "should_trigger": true,
+      "why": "规则限制清单与静态检查边界"
+    },
+    {
+      "prompt": "Python 的 black 和 ruff 格式化规则有什么区别",
+      "should_trigger": false,
+      "why": "通用开发工具，非SMART任务"
+    },
+    {
+      "prompt": "改了 smart200-lint 的规则后怎么跑 golden 回归防退化",
+      "should_trigger": true,
+      "why": "包内 golden 回归门禁"
+    },
+    {
+      "prompt": "Python 的 golden test 框架 pytest 怎么配置",
+      "should_trigger": false,
+      "why": "通用测试框架，非SMART lint 用例"
+    },
+    {
+      "prompt": "S7-200 SMART 定时器 TON 的 PT 设成 0 会怎样，PV 为 0 要紧吗",
+      "should_trigger": true,
+      "why": "PT/PV 零预设提示与官方语义边界"
+    },
+    {
+      "prompt": "Excel 里 PT 单元格为 0 时怎么隐藏显示",
+      "should_trigger": false,
+      "why": "通用表格操作，非SMART任务"
+    },
+    {
+      "prompt": "S7-200 SMART 子程序里用了上升沿，多次调用为什么不对，批量扫描怎么找",
+      "should_trigger": true,
+      "why": "跨块沿指令多次调用候选与官方FAQ"
+    },
+    {
+      "prompt": "前端框架里 useEffect 重复执行怎么排查",
+      "should_trigger": false,
+      "why": "通用前端框架，非SMART任务"
+    },
+    {
+      "prompt": "不装 MicroWIN 能不能看这个 .smartV3 工程的符号表和块清单",
+      "should_trigger": true,
+      "why": "V3 离线解包能力与边界"
+    },
+    {
+      "prompt": "怎么用 Python 解压 zip 文件并读取里面的 xml",
+      "should_trigger": false,
+      "why": "通用 Python 操作，非SMART工程任务"
+    },
+    {
+      "prompt": "把这个 smartV3 工程的 I/O 点表导成 Excel 能打开的表",
+      "should_trigger": true,
+      "why": "离线点表导出能力"
+    },
+    {
+      "prompt": "Excel 里怎么做数据透视表统计销售点",
+      "should_trigger": false,
+      "why": "通用表格操作，非SMART任务"
+    },
+    {
+      "prompt": "这个程序里 Q0.0 是不是有双线圈，怎么查出来",
+      "should_trigger": true,
+      "why": "跨块体检 X1 双线圈"
+    },
+    {
+      "prompt": "Java 里双检锁单例为什么要加 volatile",
+      "should_trigger": false,
+      "why": "通用编程概念，非SMART任务"
+    },
+    {
+      "prompt": "ST32 固件 V3.2 支持 IRT 轴组吗，和 V3.3 有什么区别",
+      "should_trigger": true,
+      "why": "版本能力矩阵：IRT 轴组跨代相反"
+    },
+    {
+      "prompt": "6ES7288-1ST32-0AA0 这个订货号能用 V3.3 组态吗",
+      "should_trigger": true,
+      "why": "订货号+软件版本兼容判定"
+    },
+    {
+      "prompt": "G2 V3.3 的保持区上限是多少 KB",
+      "should_trigger": true,
+      "why": "版本上限查询（G2 未核实，应答待确认）"
+    },
+    {
+      "prompt": "PROFINET 站连不上，诊断缓冲说设备名不存在，可 ping 是通的",
+      "should_trigger": true,
+      "why": "PROFINET 三重身份：ping 通不等于站正常"
+    },
+    {
+      "prompt": "V90 的 PROFINET 设备名用大写字母行不行，改完要不要重新下载",
+      "should_trigger": true,
+      "why": "设备名命名规则与改名后重下载"
+    },
+    {
+      "prompt": "触摸屏上温度显示成 1.7e+38 这种大数，读数还来回跳",
+      "should_trigger": true,
+      "why": "HMI 变量类型核对（Real 配了 VW）"
+    },
+    {
+      "prompt": "WinCC flexible SMART V3 里找不到从 PLC 导入变量那个菜单",
+      "should_trigger": true,
+      "why": "变量导入是 V4 新功能，V3 没有是正常"
+    },
+    {
+      "prompt": "SMART 700 IE V1 的面板能不能从 Micro/WIN SMART 导入变量",
+      "should_trigger": true,
+      "why": "V1 面板不支持变量导入（跨代相反）"
+    },
+    {
+      "prompt": "Modbus 主站读 40001 一直是 0，MBUS_INIT 的 HoldStart 设的是 VB1000",
+      "should_trigger": true,
+      "why": "40001 映射到 VW(HoldStart)，不是 VW0"
+    },
+    {
+      "prompt": "Modbus 保持寄存器区和库指令数据区重叠了会怎么样",
+      "should_trigger": true,
+      "why": "781 字节库数据区不可重叠，运行时出错"
+    },
+    {
+      "prompt": "32 位浮点数用 Modbus 读出来是个特别大的数，是不是字节序的问题",
+      "should_trigger": true,
+      "why": "跨寄存器字序协议没规定（ABCD/CDAB）"
+    },
+    {
+      "prompt": "触摸屏上一个报警都不触发，PLC 那边位明明是置位的",
+      "should_trigger": true,
+      "why": "报警触发位超出变量宽度或类型配错"
+    },
+    {
+      "prompt": "一按启动就同时报三个故障，是不是程序有问题",
+      "should_trigger": true,
+      "why": "多个报警共用同一触发点（复制粘贴残留）"
+    },
+    {
+      "prompt": "报警灯一直闪，用的是 SM0.5 那个秒脉冲位",
+      "should_trigger": true,
+      "why": "SM 位由系统改写，不能直接做报警"
+    },
+    {
+      "prompt": "数据日志存了三天就只剩最近几条，明明设了两万条",
+      "should_trigger": true,
+      "why": "循环覆盖 + 留存时长 = 条数 × 周期，或 2 MB 先撞上"
+    },
+    {
+      "prompt": "DAT0_WRITE 是不是每个扫描周期都要调用一次",
+      "should_trigger": true,
+      "why": "EEPROM 擦写寿命：必须沿触发，不能每扫描写"
+    },
+    {
+      "prompt": "数据日志的 CSV 里没有时间列，全是数字",
+      "should_trigger": true,
+      "why": "向导里没勾时间/日期标签（或 CPU 时钟没设）"
+    },
+    {
+      "prompt": "同一个温度，触摸屏上显示 52.3，数据日志里是 520",
+      "should_trigger": true,
+      "why": "温度模块读数是实际温度的 10 倍，一处除了一处没除"
+    },
+    {
+      "prompt": "4~20mA 的传感器低端读数偏大，满量程倒是准的",
+      "should_trigger": true,
+      "why": "4~20mA 的零点在 5530 不在 0（「高端准、低端差」是零点偏移的指纹）"
+    },
+    {
+      "prompt": "报警历史里有，但触摸屏上从来没见它亮过",
+      "should_trigger": true,
+      "why": "事件驱动 vs 轮询：脉冲短于采集周期，画面采不到"
+    },
+    {
+      "prompt": "程序里写了 I9.0，编译能过，可是读回来一直是 0",
+      "should_trigger": true,
+      "why": "I9.0 落在模块 0 的预留区但超出该模块实际点数，硬件不存在（输入未用位每周期清零）"
+    },
+    {
+      "prompt": "第二个扩展模块的模拟量输入为什么从 AIW32 开始，不是 AIW16",
+      "should_trigger": true,
+      "why": "每个位置固定预留 4 字节数字量 + 8 通道模拟量，与模块类型无关"
+    },
+    {
+      "prompt": "插了数字量模块再插模拟量模块，温度读不到",
+      "should_trigger": true,
+      "why": "AIW16~AIW30 属于模块 0 的预留区，数字量模块把这段占掉且不能给后续模块"
+    },
+    {
+      "prompt": "改了一个模拟量通道的量程，旁边那个通道也跟着变了",
+      "should_trigger": true,
+      "why": "AE 模块两通道一组，偶数通道的类型与量程同样适用于奇数通道（G2）"
+    },
+    {
+      "prompt": "电流输入的通道在软件里选不到 4-20mA 这一档",
+      "should_trigger": true,
+      "why": "官方电流量程只有 0-20mA，4~20mA 传感器照样按 0-20mA 组态、靠 5530 起点换算（G5）"
+    },
+    {
+      "prompt": "模拟量输入平滑设成强以后，短脉冲就抓不到了",
+      "should_trigger": true,
+      "why": "强平滑在多个周期上取平均，会把短于周期的脉冲抹平（G9）"
+    },
+    {
+      "prompt": "编码器脉冲数得出来，但高速计数器读数总比实际少一截",
+      "should_trigger": true,
+      "why": "滤波在计数之前，滤波时间选长了脉冲进不去；按 1/(2T) 算就知道差多少"
+    },
+    {
+      "prompt": "HSC1 想用高速计数器做 A/B 相正交，向导里配不出来",
+      "should_trigger": true,
+      "why": "HSC1 只有 I0.1 一个输入点，只能做模式 0"
+    },
+    {
+      "prompt": "HSC3 的新当前值地址到底是不是 SMD68",
+      "should_trigger": true,
+      "why": "HSC3 是 SMD138，+10 递推只在前三路成立"
+    },
+    {
+      "prompt": "数据日志和报警里的时间对不上，差了好几分钟",
+      "should_trigger": true,
+      "why": "两条链路各有各的钟：PLC 精度 ±120 秒/月，两个月没校时就能差 4 分钟"
+    },
+    {
+      "prompt": "停机一周回来，记录里全是 2000 年 1 月 1 日",
+      "should_trigger": true,
+      "why": "超级电容只保 7 天，放电后时钟停在缺省值而且不走，得重新设一次"
+    },
+    {
+      "prompt": "时钟读回来的月份是 16，日历上明明是 10 月",
+      "should_trigger": true,
+      "why": "READ_RTC 读回来是 BCD，当整数用 10 月就成了 16"
+    },
+    {
+      "prompt": "PID 一投自动就冲过头，回路表里采样时间写的 1 秒，中断却 100ms 调一次",
+      "should_trigger": true
+    },
+    {
+      "prompt": "PID 回路表只留了 36 字节，第二个回路一改参数第一个也跟着变",
+      "should_trigger": true
+    },
+    {
+      "prompt": "V2.5 的 CPU 想配 12 个 PID 回路，向导里只让选到 8 个",
+      "should_trigger": true
+    },
+    {
+      "prompt": "家里的照明回路跳闸了，空开一推就跳",
+      "should_trigger": false
+    },
+    {
+      "prompt": "三块屏加上位机一起上，数值就全不刷新了，是不是 HMI 连接满了",
+      "should_trigger": true
+    },
+    {
+      "prompt": "PUT 指令报错 3，主动连接是不是用完了，换网线也没用",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Modbus TCP 客户端做了 5 台，再加 3 条 TCP 自由口就报错了",
+      "should_trigger": true
+    },
+    {
+      "prompt": "两个蓝牙音箱总是断连，怎么排查",
+      "should_trigger": false,
+      "why": "消费电子蓝牙配对，不是 PLC 通信连接"
+    },
+    {
+      "prompt": "PTO 脉冲输出一点反应都没有，Q0.0 上没有波形，控制字节写的是 16#C0",
+      "should_trigger": true,
+      "why": "脉冲输出组态：使能与更新位（v5.30.0）"
+    },
+    {
+      "prompt": "PWM 周期设 1000 微秒、脉宽 200，占空比量出来不对，示波器上的频率也差一半",
+      "should_trigger": true,
+      "why": "PWM 周期/脉宽/时基（v5.30.0）"
+    },
+    {
+      "prompt": "PTO 单段和多段的频率上限不一样吗，我想跑到 80 kHz",
+      "should_trigger": true,
+      "why": "多段上限比单段高（v5.30.0）"
+    },
+    {
+      "prompt": "中断事件号 19 和 34 分别对应哪一路脉冲输出",
+      "should_trigger": true,
+      "why": "PLS 事件号 19/20/34（v5.30.0）"
+    },
+    {
+      "prompt": "Excel 里怎么按颜色筛选",
+      "should_trigger": false,
+      "why": "办公软件操作，与 PLC 无关（避开描述核心词：表格/数据/频率）"
+    },
+    {
+      "prompt": "我家路由器指示灯不亮，是不是坏了",
+      "should_trigger": false,
+      "why": "网络设备，与 PLC 无关"
+    },
+    {
+      "prompt": "定时器设了 2 秒，实际 0.2 秒就动作了，PT 填的 20",
+      "should_trigger": true,
+      "why": "PT 是分辨率个数不是毫秒（v5.31.0）"
+    },
+    {
+      "prompt": "T37 能不能当 TONR 用，编号和分辨率怎么对应",
+      "should_trigger": true,
+      "why": "T0-T31 只能 TONR（v5.31.0）"
+    },
+    {
+      "prompt": "想定一个小时延时，最大定时值是不是不够，该选哪一档",
+      "should_trigger": true,
+      "why": "32767 × 分辨率 上限（v5.31.0）"
+    },
+    {
+      "prompt": "同一个子程序被调用两次，里面的定时器和计数器就乱了",
+      "should_trigger": true,
+      "why": "子程序多次调用禁用定时器（v5.31.0）"
+    },
+    {
+      "prompt": "手机屏幕摔碎了换一块要多少钱",
+      "should_trigger": false,
+      "why": "负例：硬件维修"
+    },
+    {
+      "prompt": "Excel 里怎么把一列数字从小到大排序",
+      "should_trigger": false,
+      "why": "办公软件排序，与点表无关（原「编号列」写法会撞设备站号这个关键词）"
+    },
+    {
+      "prompt": "中断事件号 34 到底是不是 HSC4 的外部复位",
+      "should_trigger": true,
+      "why": "34 号跨代陷阱"
+    },
+    {
+      "prompt": "同一个事件号挂了两个中断程序，为什么只有一个在跑",
+      "should_trigger": true,
+      "why": "事件与程序一对一"
+    },
+    {
+      "prompt": "ATCH 都写好了但中断从来不进，是不是漏了什么",
+      "should_trigger": true,
+      "why": "ATCH 有 ENI 没有"
+    },
+    {
+      "prompt": "CR40 上能不能用信号板的输入沿中断",
+      "should_trigger": true,
+      "why": "CR40 没有信号板插槽"
+    },
+    {
+      "prompt": "定时中断 0 想设 500 毫秒，怎么设都只有 255",
+      "should_trigger": true,
+      "why": "SMB34 是字节"
+    },
+    {
+      "prompt": "洗衣机脱水时声音很大",
+      "should_trigger": false,
+      "why": "无关的日常问题（原「电池多久换一次」命中「一次」「多久」，已换）"
+    },
+    {
+      "prompt": "子程序里加了个 JMP，编译能过但一下载就报错",
+      "should_trigger": true,
+      "why": "官方：子程序不能跳入跳出"
+    },
+    {
+      "prompt": "子程序套了九层，运行一段时间就停机了",
+      "should_trigger": true,
+      "why": "子程序嵌套上限 8 层"
+    },
+    {
+      "prompt": "FOR 循环里数了 5000 个数，PLC 隔几秒停一次",
+      "should_trigger": true,
+      "why": "扫描周期超看门狗"
+    },
+    {
+      "prompt": "顺控段里写了个普通线圈，别的步也跟着动",
+      "should_trigger": true,
+      "why": "SCR 不激活是切断能流不是跳过"
+    },
+    {
+      "prompt": "中断程序里调了五层子程序，偶尔跑飞",
+      "should_trigger": true,
+      "why": "中断里只能嵌套 4 层"
+    },
+    {
+      "prompt": "毛衣缩水了还能恢复吗",
+      "should_trigger": false,
+      "why": "无关的日常问题"
+    },
+    {
+      "prompt": "扫描时间一会儿 8 ms 一会儿 120 ms，这样正常吗",
+      "should_trigger": true,
+      "why": "SMW22 与 SMW26 要一起看，抖动看峰值"
+    },
+    {
+      "prompt": "SMW26 显示 520 了，可程序还在跑，是不是马上要停机",
+      "should_trigger": true,
+      "why": "SMW26 是历史峰值，超了不等于现在正在超"
+    },
+    {
+      "prompt": "PLC 隔几秒就停一次，在线看报看门狗超时",
+      "should_trigger": true,
+      "why": "超时三条原因 + 停机红灯常亮"
+    },
+    {
+      "prompt": "把看门狗时间调大是不是就不停了，设到 800 ms 行不行",
+      "should_trigger": true,
+      "why": "调大只是让报警晚点来，可设置范围官方未给"
+    },
+    {
+      "prompt": "定时中断里跑了 8 ms，间隔才 10 ms，会不会挤掉主程序",
+      "should_trigger": true,
+      "why": "官方第 3 条：中断执行时间大于间隔"
+    },
+    {
+      "prompt": "加了段 FOR 循环，扫描周期从 12 ms 涨到 130 ms",
+      "should_trigger": true,
+      "why": "循环在单个扫描周期内跑完，次数×单次直接进预算"
+    },
+    {
+      "prompt": "手机电池掉电特别快，一天要充两次",
+      "should_trigger": false,
+      "why": "无关的日常问题"
+    },
+    {
+      "prompt": "路由器老是断网，重启一下才能用",
+      "should_trigger": false,
+      "why": "无关的网络设备问题（原句含「一次」，已避开高频词）"
+    },
+    {
+      "prompt": "向导里配了 3 个轴，第三个怎么都动不了",
+      "should_trigger": true,
+      "why": "Axis1 用双向或正交吃掉 Axis2 的 Q0.3"
+    },
+    {
+      "prompt": "找原点找不到，每次都撞到限位才停",
+      "should_trigger": true,
+      "why": "4 种回零模式 + RP_FAST/RP_SLOW"
+    },
+    {
+      "prompt": "走相对位置来回次数多了偏差越来越大",
+      "should_trigger": true,
+      "why": "反冲补偿必须为正、方向切换才补"
+    },
+    {
+      "prompt": "轴不走，一使能驱动器就报警",
+      "should_trigger": true,
+      "why": "AXISx_CTRL 的 MOD_EN 与 DIS 输出"
+    },
+    {
+      "prompt": "点动按钮按一下只走一点点，按住才连续走",
+      "should_trigger": true,
+      "why": "0.5 秒分界：短按走 JOG_INCREMENT"
+    },
+    {
+      "prompt": "AXISx_GOTO 的 Mode 填 0 就报错说没有零位置",
+      "should_trigger": true,
+      "why": "Mode=0 必须先 RSEEK 或 LDPOS"
+    },
+    {
+      "prompt": "反冲补偿能不能填负数",
+      "should_trigger": true,
+      "why": "官方：反冲补偿总是正值"
+    },
+    {
+      "prompt": "扫地机器人怎么清理滤网",
+      "should_trigger": false,
+      "why": "无关的日常问题（原句含「不了」，已避开）"
+    },
+    {
+      "prompt": "打印机卡纸了怎么取出来",
+      "should_trigger": false,
+      "why": "无关的办公设备问题"
+    },
+    {
+      "prompt": "自由口收不到数据，RCV 写了就是不进中断",
+      "should_trigger": true,
+      "why": "SMB94 没指定 → SM86.6=1；或起始条件没配全"
+    },
+    {
+      "prompt": "自由口收报文粘成一帧，结束条件只设了最大字符数",
+      "should_trigger": true,
+      "why": "粘帧：只靠最大字符数结束（F7 WARN）"
+    },
+    {
+      "prompt": "XMT 一直说发送忙，指令就是发不出去",
+      "should_trigger": true,
+      "why": "en=0 只置位没再调 RCV，接收挂着占半双工"
+    },
+    {
+      "prompt": "SMB87 配成 16#94 到底是哪种起始条件",
+      "should_trigger": true,
+      "why": "2#10010100 = 空闲线 + 字符间定时器"
+    },
+    {
+      "prompt": "SMB94 最大字符数到底要不要填，不填会怎么样",
+      "should_trigger": true,
+      "why": "官方：即使不作结束条件也必须指定"
+    },
+    {
+      "prompt": "端口 1 的字符接收中断事件号是几号",
+      "should_trigger": true,
+      "why": "端口 1 字符接收 = 25（端口 0 是 8）"
+    },
+    {
+      "prompt": "空调不制冷了，加氟大概多少钱",
+      "should_trigger": false,
+      "why": "无关的家电维修问题"
+    },
+    {
+      "prompt": "Excel 里怎么把两列并成一列",
+      "should_trigger": false,
+      "why": "无关的表格操作问题"
+    },
+    {
+      "prompt": "输入滤波设 6.4 毫秒，够不够抓 2 毫秒的脉冲",
+      "should_trigger": true,
+      "why": "默认 6.4ms 会滤掉 2ms 脉冲，D5"
+    },
+    {
+      "prompt": "开了脉冲捕捉还是偶尔漏一个，滤波要不要改小",
+      "should_trigger": true,
+      "why": "捕捉在滤波之后动作，先调滤波"
+    },
+    {
+      "prompt": "系统块里 I1.6 这个点的滤波时间选不到 0.2 毫秒",
+      "should_trigger": true,
+      "why": "V2 只有前 14 点支持扩展（D2）"
+    },
+    {
+      "prompt": "一按停止气缸就掉下来，STOP 之后输出要不要冻结",
+      "should_trigger": true,
+      "why": "不勾冻结按替换值默认 OFF（D11）"
+    },
+    {
+      "prompt": "替换值设成 1 了，怎么停机还是全断",
+      "should_trigger": true,
+      "why": "勾了冻结则替换值被忽略（D10）"
+    },
+    {
+      "prompt": "脉冲捕捉最多能开几个点",
+      "should_trigger": true,
+      "why": "按型号 12/14/16，装 SB DT04 后 14/16/20"
+    },
+    {
+      "prompt": "洗衣机脱水的时候声音特别大，是不是轴承坏了",
+      "should_trigger": false,
+      "why": "无关的家电问题"
+    },
+    {
+      "prompt": "手机充电越来越慢是什么原因",
+      "should_trigger": false,
+      "why": "无关的消费电子问题"
+    },
+    {
+      "prompt": "模拟量超限了 PLC 不报警，是不是报警没勾",
+      "should_trigger": true,
+      "why": "H3 报警全禁用"
+    },
+    {
+      "prompt": "热电阻断线了读数还是正常，断路报警怎么开",
+      "should_trigger": true,
+      "why": "H6 RTD 没开断路；只有 RTD 有断路"
+    },
+    {
+      "prompt": "模拟量输入模块能不能开断路报警",
+      "should_trigger": true,
+      "why": "H1 AE 没有断路，只有三项"
+    },
+    {
+      "prompt": "通道组态里那个供电报警到底在哪设",
+      "should_trigger": true,
+      "why": "H2 用户电源在「模块参数」节点"
+    },
+    {
+      "prompt": "热敏电阻型要不要选标定，电阻型能不能选",
+      "should_trigger": true,
+      "why": "G13 / G10 两者相反"
+    },
+    {
+      "prompt": "4-20mA 传感器断线了怎么发现",
+      "should_trigger": true,
+      "why": "H5 只能靠超下限间接发现"
+    },
+    {
+      "prompt": "冰箱冷藏室老是结冰怎么除",
+      "should_trigger": false,
+      "why": "无关的家电问题"
+    },
+    {
+      "prompt": "跑步机皮带打滑怎么调紧",
+      "should_trigger": false,
+      "why": "无关的健身器材问题"
+    },
+    {
+      "prompt": "把 200 SMART 配成智能设备交给 1200 当从站，程序里读 IB1152 一直是 0",
+      "should_trigger": true,
+      "why": "I-device 交叉映射：设备输入收控制器输出"
+    },
+    {
+      "prompt": "编译报 IB1152 存储器寻址范围无效，PROFINET 智能设备已经组态了",
+      "should_trigger": true,
+      "why": "I-device 地址段与版本门槛"
+    },
+    {
+      "prompt": "PROFINET 传输区加到第九个条目就加不上了，是不是有上限",
+      "should_trigger": true,
+      "why": "传输区条目 8 个上限"
+    },
+    {
+      "prompt": "三台 SMART 都做智能设备，传输区地址全从 IB1152 开始，怎么区分",
+      "should_trigger": true,
+      "why": "设备侧同址、靠控制器侧编号区分"
+    },
+    {
+      "prompt": "PROFINET 向导里智能设备那个选项是灰的，选不了",
+      "should_trigger": true,
+      "why": "V2.5 门槛与经济型无以太网"
+    },
+    {
+      "prompt": "上位 1500 读不到 200 SMART 的数据，PROFINET 智能设备组态怎么对地址",
+      "should_trigger": true,
+      "why": "控制器侧 128 字节块与偏移"
+    },
+    {
+      "prompt": "PROFINET 设备输入区接到控制器输入区，读出来全是 0",
+      "should_trigger": true,
+      "why": "方向搞反的典型现象"
+    },
+    {
+      "prompt": "CR40 能不能做 PROFINET 智能设备",
+      "should_trigger": true,
+      "why": "经济型无以太网端口"
+    },
+    {
+      "prompt": "软件 V2.4 的 SMART 能不能当 PROFINET 从站",
+      "should_trigger": true,
+      "why": "V2.4 只作控制器、V2.5 才作设备"
+    },
+    {
+      "prompt": "怎么在钉钉里发起视频会议",
+      "should_trigger": false,
+      "why": "非 PLC"
+    },
+    {
+      "prompt": "抖音直播怎么开美颜",
+      "should_trigger": false,
+      "why": "非 PLC"
+    },
+    {
+      "prompt": "我的电脑开机很慢",
+      "should_trigger": false,
+      "why": "非 PLC"
+    },
+    {
+      "prompt": "怎么给 PDF 加密码",
+      "should_trigger": false,
+      "why": "非 PLC"
+    },
+    {
+      "prompt": "Excel 里怎么用 VLOOKUP 匹配两张表",
+      "should_trigger": false,
+      "why": "办公软件，与点表无关"
+    },
+    {
+      "prompt": "八台变频器轮询，最后一台的频率要好几秒才刷新",
+      "should_trigger": true,
+      "why": "一圈时间算得出来：8 站 9600 读 40 字 833 ms"
+    },
+    {
+      "prompt": "MBUS_MSG 报 6 号错误，是不是指令写多了",
+      "should_trigger": true,
+      "why": "6 号是组态错：多条同时使能"
+    },
+    {
+      "prompt": "主站读 40 个字要多久，8 个站一圈多少毫秒",
+      "should_trigger": true,
+      "why": "一次事务 104 ms 与一圈 833 ms"
+    },
+    {
+      "prompt": "某台从站断电以后 PLC 就像卡死了",
+      "should_trigger": true,
+      "why": "掉线要等满 Timeout，全掉线 N×Timeout"
+    },
+    {
+      "prompt": "Modbus RTU 主站的库要占多少 V 区",
+      "should_trigger": true,
+      "why": "主站库 286 字节，与从站 781 不是一回事"
+    },
+    {
+      "prompt": "从站断电后主站一直等到超时，读回来的数一直是 0",
+      "should_trigger": true,
+      "why": "3 号现场问题与掉线代价"
+    },
+    {
+      "prompt": "Modbus 主站能不能同时发两条读指令",
+      "should_trigger": true,
+      "why": "同一时刻只能一个 MBUS_MSG 使能"
+    },
+    {
+      "prompt": "程序里加了 DISI 之后 Modbus 就不通了",
+      "should_trigger": true,
+      "why": "库用了用户中断，不能禁止中断"
+    },
+    {
+      "prompt": "Excel 里怎么冻结首行",
+      "should_trigger": false,
+      "why": "办公软件，与 PLC 无关"
+    },
+    {
+      "prompt": "路由器怎么改 Wi-Fi 密码",
+      "should_trigger": false,
+      "why": "网络设备，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么在微信里发朋友圈",
+      "should_trigger": false,
+      "why": "社交软件，与 PLC 无关"
+    },
+    {
+      "prompt": "手机拍夜景怎么调参数",
+      "should_trigger": false,
+      "why": "非 PLC"
+    },
+    {
+      "prompt": "六个扩展模块插满了，还能再加一个吗",
+      "should_trigger": true,
+      "why": "个数上限分代：V1.0 4 个、V2.x 6+1、V3.0 8+2"
+    },
+    {
+      "prompt": "模块个数没超，为什么软件里组态不上",
+      "should_trigger": true,
+      "why": "个数之外还有 5V 预算这一道门"
+    },
+    {
+      "prompt": "SR40 带满六个模块 5V 够不够",
+      "should_trigger": true,
+      "why": "5V 与 24V 两本账分开算"
+    },
+    {
+      "prompt": "把 DT 换成 DR 之后 24V 就不够了",
+      "should_trigger": true,
+      "why": "DR 每点线圈 11 mA，DT 输出不占 24V"
+    },
+    {
+      "prompt": "CR20s 能不能加模拟量模块",
+      "should_trigger": true,
+      "why": "紧凑型连 24V 传感器电源都没有"
+    },
+    {
+      "prompt": "5V 电源不够能不能在外面并一个 24V 电源",
+      "should_trigger": true,
+      "why": "5V 只能拆模块、24V 可外挂但不能并联"
+    },
+    {
+      "prompt": "V1.0 的 CPU 只能带 4 个扩展模块吗",
+      "should_trigger": true,
+      "why": "V1.0 是 4 个 + 740 mA"
+    },
+    {
+      "prompt": "V3.0 能扩几个模块，两个信号板可以吗",
+      "should_trigger": true,
+      "why": "V3.0 是 8 个 + 2 个信号板"
+    },
+    {
+      "prompt": "Excel 里怎么统计一列的总和",
+      "should_trigger": false,
+      "why": "办公软件，与 PLC 无关"
+    },
+    {
+      "prompt": "空调遥控器没电池了怎么办",
+      "should_trigger": false,
+      "why": "家电，与 PLC 无关"
+    },
+    {
+      "prompt": "手机充电器发热严重",
+      "should_trigger": false,
+      "why": "非 PLC"
+    },
+    {
+      "prompt": "怎么给汽车换轮胎",
+      "should_trigger": false,
+      "why": "非 PLC"
+    },
+    {
+      "prompt": "断电后 VW100 的数丢了，是不是保持区没设",
+      "should_trigger": true,
+      "why": "默认连保持区都没定义，先看系统块保持范围"
+    },
+    {
+      "prompt": "SR40 的 V 区到底是 16KB 还是 20KB",
+      "should_trigger": true,
+      "why": "V 区按型号乘固件：V2.8 起 SR40 是 20KB，V3.0 是 80KB"
+    },
+    {
+      "prompt": "保持区设了六个范围回来只剩三个",
+      "should_trigger": true,
+      "why": "超了该代上限 10/12/40 KB，系统块里设不进去只是被截掉"
+    },
+    {
+      "prompt": "数据块里写的初值下载后不生效",
+      "should_trigger": true,
+      "why": "上电顺序是先清零、再复制初值、最后用保持值盖回去"
+    },
+    {
+      "prompt": "计数器断电后值还在为什么触点不导通",
+      "should_trigger": true,
+      "why": "定时器与计数器只保持当前值，位每次上电清零"
+    },
+    {
+      "prompt": "符号表检查全绿但现场变量互相干扰",
+      "should_trigger": true,
+      "why": "向导与库分配的 V 区不在符号表里，只算程序变量一定低估"
+    },
+    {
+      "prompt": "V 区总账怎么算，向导分配的区算不算",
+      "should_trigger": true,
+      "why": "五类占用要合起来算一张账，向导区与库区看不到"
+    },
+    {
+      "prompt": "库存储区能不能和保持寄存器区重叠",
+      "should_trigger": true,
+      "why": "官方明确禁止，唯一会直接导致通信不上的硬冲突"
+    },
+    {
+      "prompt": "Excel 里怎么把两列数据合并成一列",
+      "should_trigger": false,
+      "why": "办公软件，与 PLC 无关"
+    },
+    {
+      "prompt": "Python 怎么批量重命名文件",
+      "should_trigger": false,
+      "why": "通用编程，非 PLC 场景"
+    },
+    {
+      "prompt": "路由器指示灯不亮，是不是坏了",
+      "should_trigger": false,
+      "why": "网络设备，与 PLC 无关"
+    },
+    {
+      "prompt": "微信电脑版怎么备份聊天记录",
+      "should_trigger": false,
+      "why": "聊天软件，与 PLC 无关"
+    },
+    {
+      "prompt": "模拟量输出给定 0% 变频器报断线",
+      "should_trigger": true,
+      "why": "4 mA 是 5530 不是 0，按 0 起点算会输出 0 mA"
+    },
+    {
+      "prompt": "4~20mA 输出偏低 20% 怎么回",
+      "should_trigger": true,
+      "why": "零点错了：应映射到 5530~27648"
+    },
+    {
+      "prompt": "AQW16 输出 20mA 上不去只有十几毫安",
+      "should_trigger": true,
+      "why": "电流输出负载上限 500 Ω，20 mA 在 600 Ω 上要 12 V"
+    },
+    {
+      "prompt": "写 13824 量出来 5.02V 是不是模块坏了",
+      "should_trigger": true,
+      "why": "±0.5% FS 折 ±138 码 = ±0.05 V，规格内"
+    },
+    {
+      "prompt": "模拟量输出模块要不要选 4-20mA 量程",
+      "should_trigger": true,
+      "why": "硬件只有 ±10V 与 0~20mA，4~20mA 靠程序映射"
+    },
+    {
+      "prompt": "AQ02 两路输出地址是多少",
+      "should_trigger": true,
+      "why": "AQW16、AQW18，每通道一个字"
+    },
+    {
+      "prompt": "模拟量输出接 600 欧姆负载行不行",
+      "should_trigger": true,
+      "why": "电流输出上限 500 Ω，超了推不动"
+    },
+    {
+      "prompt": "输出 4mA 对应多少数字量",
+      "should_trigger": true,
+      "why": "5530，不是 0；0~20mA 满量程 27648"
+    },
+    {
+      "prompt": "Excel 里怎么画折线图",
+      "should_trigger": false,
+      "why": "办公软件，与 PLC 无关"
+    },
+    {
+      "prompt": "手机屏幕刷新率多少合适",
+      "should_trigger": false,
+      "why": "消费电子，与 PLC 无关"
+    },
+    {
+      "prompt": "Python 怎么读取 Excel 文件",
+      "should_trigger": false,
+      "why": "通用编程，非 PLC 场景"
+    },
+    {
+      "prompt": "咖啡机怎么清洗",
+      "should_trigger": false,
+      "why": "家电，与 PLC 无关"
+    },
+    {
+      "prompt": "第三个轴怎么都不动，向导里配了三个轴",
+      "should_trigger": true,
+      "why": "Axis1 双向时 P1 落 Q0.3 撞 Axis2 的 P0，而向导里不拦"
+    },
+    {
+      "prompt": "Axis1 配成双向以后 Axis2 就不能用了",
+      "should_trigger": true,
+      "why": "官方原文：此时 Axis2 将不能使用"
+    },
+    {
+      "prompt": "脉冲输出第三个通道到底是 Q0.2 还是 Q0.3",
+      "should_trigger": true,
+      "why": "第三个通道是 Q0.3，第 4 路才是 Q0.2"
+    },
+    {
+      "prompt": "电机走走停停脉冲发不完",
+      "should_trigger": true,
+      "why": "程序里 = Q0.0 每个扫描周期打断波形"
+    },
+    {
+      "prompt": "HSC1 计数一直是 0 是不是 I0.1 被 HSC0 占了",
+      "should_trigger": true,
+      "why": "I0.1 既是 HSC0 的方向又是 HSC1 唯一的时钟"
+    },
+    {
+      "prompt": "编码器接 I0.0，限位也想接 I0.0 行不行",
+      "should_trigger": true,
+      "why": "I0.0~I0.3 既是 HSC 时钟又是轴限位可选点"
+    },
+    {
+      "prompt": "程序里写 = Q0.0 把脉冲打断了",
+      "should_trigger": true,
+      "why": "脉冲点被当普通线圈用，输出映像每周期刷新"
+    },
+    {
+      "prompt": "HSC 的输入点还能不能当普通输入读",
+      "should_trigger": true,
+      "why": "允许，但不能再当轴限位/参考点"
+    },
+    {
+      "prompt": "PPT 里怎么插入视频",
+      "should_trigger": false,
+      "why": "办公软件，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我订明天去上海的机票",
+      "should_trigger": false,
+      "why": "出行，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐几部好看的电影",
+      "should_trigger": false,
+      "why": "影视推荐，与 PLC 无关"
+    },
+    {
+      "prompt": "手机电池不耐用怎么保养",
+      "should_trigger": false,
+      "why": "手机使用，与 PLC 无关"
+    },
+    {
+      "prompt": "EM0_Err 读出来 16#0A 到底是什么意思",
+      "should_trigger": true,
+      "why": "报警码 10H = 参数化错误"
+    },
+    {
+      "prompt": "扩展模块报警字怎么拆成方向位和通道号",
+      "should_trigger": true,
+      "why": "bit15 方向 / bit14 范围 / bit13~8 通道号 / bit7~0 报警码"
+    },
+    {
+      "prompt": "同一个模块 ID 说没接，错误字节却说在报警",
+      "should_trigger": true,
+      "why": "ID 与错误字节互相矛盾，先回头核槽位"
+    },
+    {
+      "prompt": "6 号槽的地址按 SMB8 加 2n 算出来对不上",
+      "should_trigger": true,
+      "why": "6/7 号槽跳 SMB132/134，规律只在 0~5 号槽成立"
+    },
+    {
+      "prompt": "模块报 16#23 是不是坏了",
+      "should_trigger": true,
+      "why": "23H 是组态错误，不是硬件坏"
+    },
+    {
+      "prompt": "电池电压低 2B 是哪个模块报的",
+      "should_trigger": true,
+      "why": "2BH = 电池电压低"
+    },
+    {
+      "prompt": "16#4007 这个报警值到底什么意思",
+      "should_trigger": true,
+      "why": "整范围、超出上限，不是「报警 4007」"
+    },
+    {
+      "prompt": "SMB132 是几号槽的错误寄存器",
+      "should_trigger": true,
+      "why": "EM6 的错误字节，G2 才有"
+    },
+    {
+      "prompt": "Excel 里怎么把两列合并成一列",
+      "should_trigger": false,
+      "why": "办公表格，与 PLC 无关"
+    },
+    {
+      "prompt": "Python 里 bytes 和 str 有什么区别",
+      "should_trigger": false,
+      "why": "编程语言基础，与 PLC 无关"
+    },
+    {
+      "prompt": "这周北京天气怎么样",
+      "should_trigger": false,
+      "why": "天气，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么给猫剪指甲",
+      "should_trigger": false,
+      "why": "养宠，与 PLC 无关"
+    },
+    {
+      "prompt": "32768 个点到底能记多久",
+      "should_trigger": true,
+      "why": "1 ms 采样下 32.768 s，10 ms 扫描下 5.46 min"
+    },
+    {
+      "prompt": "我设了 20 个点，记录出来只有 17 个",
+      "should_trigger": true,
+      "why": "预触发只来得及采 2 点，2 + 15 = 17"
+    },
+    {
+      "prompt": "128 个轨迹是不是能同时采 128 个变量",
+      "should_trigger": true,
+      "why": "同时记录上限是 4 任务 × 32 信号 = 128 个信号"
+    },
+    {
+      "prompt": "V3.2 上为什么找不到 1 ms 采样周期",
+      "should_trigger": true,
+      "why": "1 ms 采样是 V3.3 才有的增强"
+    },
+    {
+      "prompt": "存储卡轨迹下载到任务 2 就报错",
+      "should_trigger": true,
+      "why": "启用存储卡的轨迹只能下载至任务 0 或任务 1"
+    },
+    {
+      "prompt": "2D 合成能不能拿 BOOL 变量当 X 轴",
+      "should_trigger": true,
+      "why": "官方明确 Bool 类型变量不得作为 X 轴"
+    },
+    {
+      "prompt": "预触发设成和记录长度一样大行不行",
+      "should_trigger": true,
+      "why": "触发后 0 个点，采到的全是触发前的数据"
+    },
+    {
+      "prompt": "Trace 记录长度最大能设多少个点",
+      "should_trigger": true,
+      "why": "1~32768 个点，一个信号一次采样算一个点"
+    },
+    {
+      "prompt": "Excel 里怎么把两列合并成一列",
+      "should_trigger": false,
+      "why": "办公表格，与 PLC 无关"
+    },
+    {
+      "prompt": "Python 里 bytes 和 str 有什么区别",
+      "should_trigger": false,
+      "why": "编程语言基础，与 PLC 无关"
+    },
+    {
+      "prompt": "这周北京天气怎么样",
+      "should_trigger": false,
+      "why": "天气，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么给猫剪指甲",
+      "should_trigger": false,
+      "why": "养宠，与 PLC 无关"
+    },
+    {
+      "prompt": "8 根 IRT 轴加 5 根 PTO 轴能不能同时配",
+      "should_trigger": true,
+      "why": "物理可动轴是 PTO+IRT 合计，13 超上限 8"
+    },
+    {
+      "prompt": "启用了 HSC6 之后还能用几个编码器轴",
+      "should_trigger": true,
+      "why": "启用 HSC6 后本地编码器轴只剩 1 个"
+    },
+    {
+      "prompt": "G2 的 4ms 周期最多支持几根 IRT 轴",
+      "should_trigger": true,
+      "why": "4ms 建议不超过 8 根；1ms 只建议 2 根"
+    },
+    {
+      "prompt": "凸轮的关键点上限是 361 还是 65535",
+      "should_trigger": true,
+      "why": "关键点 361，表中最大点数 65535 是另一套计数"
+    },
+    {
+      "prompt": "16 个轴是不是意味着能接 16 台伺服",
+      "should_trigger": true,
+      "why": "16 是对象资源上限，物理可动轴只有 8"
+    },
+    {
+      "prompt": "两个轴组各放 3 个轴够不够",
+      "should_trigger": true,
+      "why": "单组最多 3 轴、最多 2 组"
+    },
+    {
+      "prompt": "V3.1 上为什么找不到 PN IRT 轴",
+      "should_trigger": true,
+      "why": "IRT 轴在 V3.0/V3.1 上限是 0，V3.2 才有"
+    },
+    {
+      "prompt": "5 根 PTO 占多少运动控制资源",
+      "should_trigger": true,
+      "why": "PTO 用 4ms 同步插补时钟，5 根约占 35%"
+    },
+    {
+      "prompt": "扩到 272 点之后还能不能再加一个模块",
+      "should_trigger": true,
+      "why": "扩展点数上限与 16 槽位"
+    },
+    {
+      "prompt": "128 个模拟量输入和 64 个热电阻输入是不是两个独立额度",
+      "should_trigger": true,
+      "why": "模拟量三类各自独立"
+    },
+    {
+      "prompt": "我这份 V2 的模块清单能不能直接配 G2",
+      "should_trigger": true,
+      "why": "G2 模块目录与 V2 不通用"
+    },
+    {
+      "prompt": "G2 上插了 9 个扩展模块为什么组态不上",
+      "should_trigger": true,
+      "why": "16 个扩展模块上限"
+    },
+    {
+      "prompt": "272 DI 和 272 DO 能不能同时要",
+      "should_trigger": true,
+      "why": "六额度共享 16 槽位、不能相加"
+    },
+    {
+      "prompt": "EM DR08 能不能插到 ST32 上",
+      "should_trigger": true,
+      "why": "G2 没有继电器输出模块"
+    },
+    {
+      "prompt": "G2 的信号板除了 CM01 还有别的吗",
+      "should_trigger": true,
+      "why": "G2 信号板只剩 SB CM01"
+    },
+    {
+      "prompt": "ST32 的扩展模块槽位号是 1 到几",
+      "should_trigger": true,
+      "why": "G2 槽位 1~16，不是 V2 的 1~6"
+    },
+    {
+      "prompt": "IRT 轴能不能配进轴组",
+      "should_trigger": true,
+      "why": "IRT 轴不支持轴组"
+    },
+    {
+      "prompt": "脉冲轴和 IRT 轴能不能一起做凸轮同步",
+      "should_trigger": true,
+      "why": "跨 PTO/IRT 不能同步"
+    },
+    {
+      "prompt": "伺服配在 RT 网络上为什么 MC_Power 报错",
+      "should_trigger": true,
+      "why": "RT 网络伺服不能跑运动控制指令"
+    },
+    {
+      "prompt": "IRT 轴用 3 号报文行不行",
+      "should_trigger": true,
+      "why": "IRT 轴主报文只有 5 与 105"
+    },
+    {
+      "prompt": "我这台 SMART 能不能当别人的 PROFINET IRT 从站",
+      "should_trigger": true,
+      "why": "本机不支持做 IRT 从站"
+    },
+    {
+      "prompt": "扭矩指令能用在脉冲轴上吗",
+      "should_trigger": true,
+      "why": "扭矩模式官方未限定轴类型，标盲区"
+    },
+    {
+      "prompt": "IRT 轴伺服不支持 DSC 还能做吗",
+      "should_trigger": true,
+      "why": "IRT 轴要求伺服支持 DSC"
+    },
+    {
+      "prompt": "用了 DSC 但编码器接的是第二个行不行",
+      "should_trigger": true,
+      "why": "DSC 要求驱动器首编码器作轴首编码器"
+    },
+    {
+      "prompt": "怎么给猫剪指甲",
+      "should_trigger": false,
+      "why": "养宠，与 PLC 无关"
+    },
+    {
+      "prompt": "这周北京天气怎么样",
+      "should_trigger": false,
+      "why": "天气，与 PLC 无关"
+    },
+    {
+      "prompt": "Python 里 bytes 和 str 有什么区别",
+      "should_trigger": false,
+      "why": "编程语言基础，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐几部好看的电影",
+      "should_trigger": false,
+      "why": "影视推荐，与 PLC 无关"
+    },
+    {
+      "prompt": "Excel 里怎么把两列数据合并成一列",
+      "should_trigger": false,
+      "why": "表格操作，与 PLC 无关"
+    },
+    {
+      "prompt": "公司年会抽奖用什么软件",
+      "should_trigger": false,
+      "why": "活动工具，与 PLC 无关"
+    },
+    {
+      "prompt": "Java 的 ArrayList 和 LinkedList 区别",
+      "should_trigger": false,
+      "why": "编程语言基础，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我写一份产品说明书的开头",
+      "should_trigger": false,
+      "why": "文案写作，与 PLC 无关"
+    },
+    {
+      "prompt": "Photoshop 里怎么把图层合并",
+      "should_trigger": false,
+      "why": "图像软件操作，与 PLC 无关"
+    },
+    {
+      "prompt": "红烧肉要炖多久",
+      "should_trigger": false,
+      "why": "烹饪，与 PLC 无关"
+    },
+    {
+      "prompt": "Rust 的 borrow checker 怎么理解",
+      "should_trigger": false,
+      "why": "编程语言基础，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我推荐一款扫地机器人",
+      "should_trigger": false,
+      "why": "消费电子选购，与 PLC 无关"
+    },
+    {
+      "prompt": "OB2 任务的超出周期次数是 12 次，最大值 4800 而运行周期 2000，这组数对吗",
+      "should_trigger": true,
+      "why": "G2 OB2 任务统计量核对（超出次数与运行周期）"
+    },
+    {
+      "prompt": "SMW454 读出来 4800，SMW460 是 2000，这个 OB2 任务是不是一个周期跑不完",
+      "should_trigger": true,
+      "why": "OB2 最大值与运行周期比较"
+    },
+    {
+      "prompt": "SMD528 是 3200，SMW26 是 3，两个数差 1000 倍，哪个才是主循环扫描周期",
+      "should_trigger": true,
+      "why": "MAIN 两套地址差 1000 倍"
+    },
+    {
+      "prompt": "Motion 任务的运行周期填了 70000 就报错，说是超过 WORD 上限",
+      "should_trigger": true,
+      "why": "WORD 存微秒的位宽上限"
+    },
+    {
+      "prompt": "OB2 的平均扫描时间是 SMW458 还是 SMW456",
+      "should_trigger": true,
+      "why": "平均地址与超出次数地址混淆"
+    },
+    {
+      "prompt": "SMB474 说 OB2 不存在，可是 SMW450 里有数",
+      "should_trigger": true,
+      "why": "存在位是前置条件"
+    },
+    {
+      "prompt": "G2 的主循环微秒档和毫秒档对不上，一个 3 ms 一个 25000 us",
+      "should_trigger": true,
+      "why": "MAIN 两档交叉校验"
+    },
+    {
+      "prompt": "最小扫描 900 比最大扫描 500 还大，是不是抄反了",
+      "should_trigger": true,
+      "why": "统计量之间的硬约束"
+    },
+    {
+      "prompt": "帮我把这张照片的背景换成蓝色",
+      "should_trigger": false,
+      "why": "图像编辑，与 PLC 无关"
+    },
+    {
+      "prompt": "明天上海会下雨吗",
+      "should_trigger": false,
+      "why": "天气查询，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐几本讲宋史的书",
+      "should_trigger": false,
+      "why": "人文阅读，与 PLC 无关"
+    },
+    {
+      "prompt": "红烧排骨要放多少冰糖",
+      "should_trigger": false,
+      "why": "烹饪，与 PLC 无关"
+    },
+    {
+      "prompt": "存储卡插上去只有 STOP 灯闪，程序到底传进去没有",
+      "should_trigger": true,
+      "why": "存储卡上电灯态：成功与空卡无操作同态"
+    },
+    {
+      "prompt": "V2 的 CPU 用 32 GB 的卡为什么一点反应都没有",
+      "should_trigger": true,
+      "why": "V2 容量分档：2 GB 与 32 GB 明文不支持"
+    },
+    {
+      "prompt": "程序传输卡的 S7_JOB.S7S 里到底要写什么",
+      "should_trigger": true,
+      "why": "工作文件内容 TO_ILM"
+    },
+    {
+      "prompt": "固件更新卡做完了版本没变，是不是还要重新上电",
+      "should_trigger": true,
+      "why": "固件更新后需重新上电"
+    },
+    {
+      "prompt": "恢复出厂卡能不能把固件刷回旧版本",
+      "should_trigger": true,
+      "why": "恢复出厂不改固件版本"
+    },
+    {
+      "prompt": "卡里同时有 SIMATIC.S7S 和 FWUPDATE.S7S 会不会刷错",
+      "should_trigger": true,
+      "why": "两类文件共存的风险"
+    },
+    {
+      "prompt": "TO_ROM 写进 S7_JOB.S7S 为什么不认",
+      "should_trigger": true,
+      "why": "TO_ROM 不是这一页给的值"
+    },
+    {
+      "prompt": "STOP 和 ERROR 灯同时闪，是卡做坏了还是我拔早了",
+      "should_trigger": true,
+      "why": "失败与进行中拔卡同态"
+    },
+    {
+      "prompt": "帮我把手机里的照片导到电脑上",
+      "should_trigger": false,
+      "why": "文件传输，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我写一首关于秋天的诗",
+      "should_trigger": false,
+      "why": "文学创作，与 PLC 无关"
+    },
+    {
+      "prompt": "U 盘格式化选 FAT32 还是 exFAT 好",
+      "should_trigger": false,
+      "why": "消费存储格式化，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐几本讲宋史的书",
+      "should_trigger": false,
+      "why": "人文阅读，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我把这张发票的金额加一下",
+      "should_trigger": false,
+      "why": "财务计算，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐一个适合跑步的耳机",
+      "should_trigger": false,
+      "why": "消费电子选购，与 PLC 无关"
+    },
+    {
+      "prompt": "明天上海天气怎么样",
+      "should_trigger": false,
+      "why": "天气查询，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么用烤箱做戚风蛋糕",
+      "should_trigger": false,
+      "why": "烹饪，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我推荐一款适合家用的打印机",
+      "should_trigger": false,
+      "why": "消费电子选购，与 PLC 无关"
+    },
+    {
+      "prompt": "这道三角函数题怎么解",
+      "should_trigger": false,
+      "why": "数学题，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐几部适合带孩子看的科幻电影",
+      "should_trigger": false,
+      "why": "影单推荐，与 PLC 无关"
+    },
+    {
+      "prompt": "周末去杭州玩两天怎么安排",
+      "should_trigger": false,
+      "why": "旅行安排，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我订一张明天去成都的机票",
+      "should_trigger": false,
+      "why": "出行预订，与 PLC 无关"
+    },
+    {
+      "prompt": "这本书值得读吗",
+      "should_trigger": false,
+      "why": "读书咨询，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么给花浇水才不容易烂根",
+      "should_trigger": false,
+      "why": "园艺，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐一款降噪效果好的头戴耳机",
+      "should_trigger": false,
+      "why": "消费电子选购，与 PLC 无关"
+    },
+    {
+      "prompt": "运动控制指令报错，C_ErrorID 读到 17 是什么意思",
+      "should_trigger": true,
+      "why": "错误代码 17 = MAX_SPEED 值非法"
+    },
+    {
+      "prompt": "轴一使能就报警，Error 灯亮着，组态表看着都对",
+      "should_trigger": true,
+      "why": "错误代码要回查组态表那一格"
+    },
+    {
+      "prompt": "运动控制报 26 说轴不可用，第三个轴怎么都不动",
+      "should_trigger": true,
+      "why": "26 轴不可用 / Axis1 吃掉 Axis2"
+    },
+    {
+      "prompt": "报 27 说 LMT+ 位置无效，可限位输入点明明接了",
+      "should_trigger": true,
+      "why": "27~31 说的是位置值不是输入点"
+    },
+    {
+      "prompt": "报 33 说未定义 RPS 输入，参考点使能我明明勾了",
+      "should_trigger": true,
+      "why": "33 RPS 未定义，要连归零模式一起看"
+    },
+    {
+      "prompt": "报 4 说组态块大小超出可用的 V 存储器，V 区还剩多少",
+      "should_trigger": true,
+      "why": "组态块超 V 区，查下载与存储区"
+    },
+    {
+      "prompt": "MAX_SPEED 明明填对了却报 17，是不是下载的不是新组态",
+      "should_trigger": true,
+      "why": "EC7 码与组态表对不上 → 怀疑旧块"
+    },
+    {
+      "prompt": "报 38 相位 B 输出冲突，Axis1 我用了双向输出",
+      "should_trigger": true,
+      "why": "38 P1 落 Q0.3 撞 Axis2 的 P0"
+    },
+    {
+      "prompt": "Excel 里 VLOOKUP 报 #N/A 怎么排查",
+      "should_trigger": false,
+      "why": "办公软件公式，与 PLC 无关"
+    },
+    {
+      "prompt": "汽车仪表盘上发动机故障灯亮了怎么办",
+      "should_trigger": false,
+      "why": "汽车维修，与 PLC 无关"
+    },
+    {
+      "prompt": "Python 里 IndexError 报错怎么定位",
+      "should_trigger": false,
+      "why": "编程语言异常，与 PLC 无关"
+    },
+    {
+      "prompt": "红烧肉要炖多久才软烂入味",
+      "should_trigger": false,
+      "why": "烹饪，与 PLC 无关"
+    },
+    {
+      "prompt": "TCP_CONNECT 报错，ConnID 应该填几",
+      "should_trigger": true,
+      "why": "开放式用户通信指令参数"
+    },
+    {
+      "prompt": "两台 SMART 用开放式用户通信走 TCP，本地端口用 80 行不行",
+      "should_trigger": true,
+      "why": "OUC 端口范围与保留端口"
+    },
+    {
+      "prompt": "UDP_CONNECT 有没有 RemPort 参数",
+      "should_trigger": true,
+      "why": "三种 OUC 指令参数不一样"
+    },
+    {
+      "prompt": "开放式用户通信的库存储区要分配多少字节",
+      "should_trigger": true,
+      "why": "OUC 库占 50 字节 V 区且手动分配"
+    },
+    {
+      "prompt": "TCP_RECV 的 MaxLen 设小了会怎么样，数据会被截短吗",
+      "should_trigger": true,
+      "why": "MaxLen 截短只在 Error 时可见"
+    },
+    {
+      "prompt": "两条被动连接能不能用同一个本地端口",
+      "should_trigger": true,
+      "why": "被动连接本地端口必须唯一"
+    },
+    {
+      "prompt": "ISO-on-TCP 的 TSAP 只写两个字符行不行",
+      "should_trigger": true,
+      "why": "TSAP 不能少于三个字符"
+    },
+    {
+      "prompt": "两台 PLC 建连时先启动客户端还是先启动服务器端",
+      "should_trigger": true,
+      "why": "官方要求先触发被动端"
+    },
+    {
+      "prompt": "路由器端口转发怎么设置",
+      "should_trigger": false,
+      "why": "家用路由器设置，与 PLC 无关"
+    },
+    {
+      "prompt": "Excel 表格里怎么合并两个单元格",
+      "should_trigger": false,
+      "why": "办公软件操作，与 PLC 无关"
+    },
+    {
+      "prompt": "小区宽带 1000M 怎么测速",
+      "should_trigger": false,
+      "why": "家庭宽带测速，与 PLC 无关"
+    },
+    {
+      "prompt": "公司内网两台电脑互相 ping 不通怎么查",
+      "should_trigger": false,
+      "why": "IT 网络排错，与 PLC 无关"
+    },
+    {
+      "prompt": "PUT 报错误代码 1，是哪个参数错了",
+      "should_trigger": true,
+      "why": "错误代码 1 的八条子原因"
+    },
+    {
+      "prompt": "PUT 指令上怎么没有 Done 位",
+      "should_trigger": true,
+      "why": "GET/PUT 只有 TABLE 一个管脚"
+    },
+    {
+      "prompt": "GET 一次最多读多少字节",
+      "should_trigger": true,
+      "why": "GET 上限 222 字节"
+    },
+    {
+      "prompt": "同一个远程 CPU 写 3 条 PUT 是不是占 3 条连接",
+      "should_trigger": true,
+      "why": "同 IP 只占一条连接、顺序执行"
+    },
+    {
+      "prompt": "同时激活 20 条 PUT 报错误代码 2",
+      "should_trigger": true,
+      "why": "同时激活仅允许 16 个"
+    },
+    {
+      "prompt": "V3.0 的 CPU 做被动端，对方读不上来",
+      "should_trigger": true,
+      "why": "V3.0+ 要勾启用 Put/Get 服务"
+    },
+    {
+      "prompt": "向导自动分配的存储区压住了程序变量",
+      "should_trigger": true,
+      "why": "TABLE 不能与通信区域或程序占用重复"
+    },
+    {
+      "prompt": "第 9 台 CPU 的 PUT 报错误代码 3",
+      "should_trigger": true,
+      "why": "最多 8 个不同 IP"
+    },
+    {
+      "prompt": "Word 里怎么给文档加页码",
+      "should_trigger": false,
+      "why": "办公软件操作（避开「表格」：它已是描述核心词）"
+    },
+    {
+      "prompt": "汽车保养多少公里换一次机油",
+      "should_trigger": false,
+      "why": "汽车保养，与 PLC 无关"
+    },
+    {
+      "prompt": "阳台的绿萝叶子发黄怎么处理",
+      "should_trigger": false,
+      "why": "家庭养花，与 PLC 无关"
+    },
+    {
+      "prompt": "周末去杭州玩两天有什么推荐",
+      "should_trigger": false,
+      "why": "旅游行程，与 PLC 无关"
+    },
+    {
+      "prompt": "MBUS_CLIENT 的 RW 填 1、地址填 40001、数量填 1，实际发的是 06 还是 16",
+      "should_trigger": true,
+      "why": "功能码由 RW+Addr+Count 共同决定"
+    },
+    {
+      "prompt": "Modbus TCP 服务器 MaxIQ 设成 0 是不是就不占资源了",
+      "should_trigger": true,
+      "why": "MaxIQ=0 是禁用不是省资源"
+    },
+    {
+      "prompt": "客户端和服务器同时做，库存储区能共用同一段 V 区吗",
+      "should_trigger": true,
+      "why": "638 与 445 按角色各一份，不能叠"
+    },
+    {
+      "prompt": "Req 一直给 1，Done 不动，Connect 也给了，还可能是什么",
+      "should_trigger": true,
+      "why": "Connect=0 会忽略 Req"
+    },
+    {
+      "prompt": "MBUS_SERVER 的 MaxHold 和 HoldStart 怎么算占多少字节",
+      "should_trigger": true,
+      "why": "MaxHold 单位是字，终点要乘 2"
+    },
+    {
+      "prompt": "Modbus TCP 客户端最多能连几台服务器",
+      "should_trigger": true,
+      "why": "8 个主动连接资源，按 IP+端口 去重"
+    },
+    {
+      "prompt": "MBUS_CLIENT 报 Error 一个周期就灭了，怎么查具体错误",
+      "should_trigger": true,
+      "why": "Error 无码表，只能逐参数核"
+    },
+    {
+      "prompt": "STEP7 Micro/WIN SMART V2.2 里找不到 Modbus TCP 库指令",
+      "should_trigger": true,
+      "why": "软件 V2.4 起才集成"
+    },
+    {
+      "prompt": "Excel 里怎么把一列数字统一改成两位，比如 5 变成 05",
+      "should_trigger": false,
+      "why": "表格格式，与 PLC 无关"
+    },
+    {
+      "prompt": "红烧鱼怎么做才不腥",
+      "should_trigger": false,
+      "why": "家常菜，与 PLC 无关"
+    },
+    {
+      "prompt": "这周末去爬山要准备什么",
+      "should_trigger": false,
+      "why": "户外活动，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么给绿萝换盆",
+      "should_trigger": false,
+      "why": "养花，与 PLC 无关"
+    },
+    {
+      "prompt": "SINA_POS 轴一动不动，Error 也不报，ConfigEpos 要置哪些位",
+      "should_trigger": true,
+      "why": "ConfigEpos.%X0/%X1 必须始终为 1"
+    },
+    {
+      "prompt": "第一次上电轴不走，第二次就好了，ModePos 上电是几",
+      "should_trigger": true,
+      "why": "ModePos 不能为 0，上电默认是 0"
+    },
+    {
+      "prompt": "跑程序段的时候 Position 填 20 怎么跑到别的段去了",
+      "should_trigger": true,
+      "why": "模式 6 的 Position 是段号 0~15"
+    },
+    {
+      "prompt": "想改速度不重新触发 Execute，%X8 要怎么用",
+      "should_trigger": true,
+      "why": "%X8 只在模式 2/3 有效"
+    },
+    {
+      "prompt": "限位开关想接到 PLC 上，V90 要改什么参数",
+      "should_trigger": true,
+      "why": "P29150=4 与固件 V1.05.01"
+    },
+    {
+      "prompt": "SINA_POS 的库存储区要留多少字节",
+      "should_trigger": true,
+      "why": "库占 188 字节全局 V 存储器"
+    },
+    {
+      "prompt": "V90 PN 用 EPOS 必须选哪个通信报文",
+      "should_trigger": true,
+      "why": "必须用 111 通信报文"
+    },
+    {
+      "prompt": "Control_table 和 Status_table 各占几个字节，怎么分配",
+      "should_trigger": true,
+      "why": "12 字节与 8 字节，不能重叠"
+    },
+    {
+      "prompt": "帮我推荐一款跑步鞋",
+      "should_trigger": false,
+      "why": "购物推荐，与 PLC 无关"
+    },
+    {
+      "prompt": "明天去南京的动车几点发车",
+      "should_trigger": false,
+      "why": "出行查询，与 PLC 无关"
+    },
+    {
+      "prompt": "这周的股市行情怎么样",
+      "should_trigger": false,
+      "why": "金融行情，与 PLC 无关"
+    },
+    {
+      "prompt": "洗碗机洗不干净怎么办",
+      "should_trigger": false,
+      "why": "家电使用，与 PLC 无关"
+    },
+    {
+      "prompt": "USS 通信只有第一条参数读得回来，其他都报 8 号错误",
+      "should_trigger": true,
+      "why": "同一时刻只能一个参数读写功能块有效"
+    },
+    {
+      "prompt": "USS_INIT 的 Active 填 8 对不对，站号是 3",
+      "should_trigger": true,
+      "why": "Active 是 32 位双字，站号 3 是 16#8"
+    },
+    {
+      "prompt": "USS 指令库要分配多少 V 存储区",
+      "should_trigger": true,
+      "why": "约 402 字节，另加每条 16 字节缓冲区"
+    },
+    {
+      "prompt": "用 USS 控制汇川变频器可以吗",
+      "should_trigger": true,
+      "why": "USS 是专有协议，不能接第三方"
+    },
+    {
+      "prompt": "V90 伺服能不能用 USS 通信控制",
+      "should_trigger": true,
+      "why": "V90 不在 USS 支持列表，走 PROFINET 的 EPOS"
+    },
+    {
+      "prompt": "读变频器频率的值一直跳变，用的是 USS_RPM_R",
+      "should_trigger": true,
+      "why": "XMT_REQ 为 True 时清 Value，要用 Done 上升沿锁存"
+    },
+    {
+      "prompt": "两个通信口能不能同时跑 USS",
+      "should_trigger": true,
+      "why": "端口 0 与端口 1 同一时刻只能一个用于 USS"
+    },
+    {
+      "prompt": "USS_CTRL 的 Type 填 0 还是 1",
+      "should_trigger": true,
+      "why": "0 是 MM3 及更早，1 是 MM4/G110/V20"
+    },
+    {
+      "prompt": "怎么把 Excel 表格转成 PDF",
+      "should_trigger": false,
+      "why": "办公软件操作，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐一部科幻电影",
+      "should_trigger": false,
+      "why": "影视推荐，与 PLC 无关"
+    },
+    {
+      "prompt": "我的手机充不进电了",
+      "should_trigger": false,
+      "why": "消费电子故障，与 PLC 无关"
+    },
+    {
+      "prompt": "写一首关于春天的诗",
+      "should_trigger": false,
+      "why": "文学创作，与 PLC 无关"
+    },
+    {
+      "prompt": "子程序里放了一条上升沿，同周期调用两次就误动作",
+      "should_trigger": true,
+      "why": "沿指令隐含状态位，同层共用局部存储器"
+    },
+    {
+      "prompt": "子程序不激活了，输出为什么还是亮的",
+      "should_trigger": true,
+      "why": "OUT 保持最后一次执行的状态，不会自动复位"
+    },
+    {
+      "prompt": "两个子程序都用 T37，会不会互相打断",
+      "should_trigger": true,
+      "why": "同编号定时器被多个子程序使用会资源重叠"
+    },
+    {
+      "prompt": "子程序的 OUT 参数条件不成立时保持上次的值",
+      "should_trigger": true,
+      "why": "OUT 必须每次调用都写，否则保留随机残值"
+    },
+    {
+      "prompt": "TEMP 变量读出来是莫名其妙的数",
+      "should_trigger": true,
+      "why": "局部变量两次执行之间不保持、分配时不初始化"
+    },
+    {
+      "prompt": "子程序的参数最多能有多少个",
+      "should_trigger": true,
+      "why": "IN+OUT+IN_OUT 最多 16 个"
+    },
+    {
+      "prompt": "中断程序能不能在程序里直接调用",
+      "should_trigger": true,
+      "why": "中断只能由特定事件触发，不能由用户程序调用"
+    },
+    {
+      "prompt": "L 区 64 字节够放几个参数",
+      "should_trigger": true,
+      "why": "L 区 64 字节、LAD 只用 60、参数上限 16"
+    },
+    {
+      "prompt": "周末去哪儿爬山比较好",
+      "should_trigger": false,
+      "why": "出行建议，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我改一下简历里的措辞",
+      "should_trigger": false,
+      "why": "文案润色，与 PLC 无关"
+    },
+    {
+      "prompt": "咖啡机怎么除垢",
+      "should_trigger": false,
+      "why": "家电维护，与 PLC 无关"
+    },
+    {
+      "prompt": "推荐几本讲经济史的书",
+      "should_trigger": false,
+      "why": "书单推荐，与 PLC 无关"
+    },
+    {
+      "prompt": "字符串变量分了 20 个字节，能放几个汉字",
+      "should_trigger": true,
+      "why": "容量 = 分配 − 1，中文按字节算"
+    },
+    {
+      "prompt": "STR_LEN 读出来是 8，可我的串只有 4 个字",
+      "should_trigger": true,
+      "why": "STR_LEN 返回字节数不是字符数"
+    },
+    {
+      "prompt": "SSTR_CPY 切中文字符串切出乱码了",
+      "should_trigger": true,
+      "why": "SSTR_CPY 按字节切"
+    },
+    {
+      "prompt": "常数字符串写太长，编译说超了",
+      "should_trigger": true,
+      "why": "常量上限 126 字节"
+    },
+    {
+      "prompt": "两个字符串变量地址挨着，复制过去后面就乱了",
+      "should_trigger": true,
+      "why": "窗口重叠与容量"
+    },
+    {
+      "prompt": "STR_FIND 有时候找到有时候找不到",
+      "should_trigger": true,
+      "why": "OUT 初值即起始位置，忘了赋值"
+    },
+    {
+      "prompt": "字符串转实数，1.234E6 转出来是 1.234 也不报警",
+      "should_trigger": true,
+      "why": "指数形式不设 SM1.1"
+    },
+    {
+      "prompt": "字符串 123A456 转整数怎么只得到 123",
+      "should_trigger": true,
+      "why": "遇首个无效字符终止、不设 SM1.1"
+    },
+    {
+      "prompt": "帮我写一封请假邮件",
+      "should_trigger": false,
+      "why": "纯文本写作，与 PLC 无关"
+    },
+    {
+      "prompt": "Python 的列表推导式怎么写",
+      "should_trigger": false,
+      "why": "通用编程语言问题"
+    },
+    {
+      "prompt": "Excel 里怎么冻结首行窗格",
+      "should_trigger": false,
+      "why": "办公软件操作"
+    },
+    {
+      "prompt": "这台打印机老是卡纸怎么修",
+      "should_trigger": false,
+      "why": "办公设备维修"
+    },
+    {
+      "prompt": "NPN 传感器接 I0.0 不动作，1M 该接 24V 还是 0V",
+      "should_trigger": true,
+      "why": "输入公共端接法与传感器类型"
+    },
+    {
+      "prompt": "同一个 1M 组里能同时接 NPN 和 PNP 吗",
+      "should_trigger": true,
+      "why": "同组一致性与同模块混接"
+    },
+    {
+      "prompt": "5V 编码器信号接 ST40 的 I0.6 行不行，V2.8 固件",
+      "should_trigger": true,
+      "why": "5V 输入支持范围按型号与固件"
+    },
+    {
+      "prompt": "晶体管输出 Q0.0 想带 220V 交流接触器怎么接",
+      "should_trigger": true,
+      "why": "晶体管只能源型、只能直流"
+    },
+    {
+      "prompt": "继电器输出一组里挂了 24V 中继和 220V 接触器",
+      "should_trigger": true,
+      "why": "继电器一组必须同压"
+    },
+    {
+      "prompt": "DO 端能不能直接接 NPN 输入的驱动器",
+      "should_trigger": true,
+      "why": "DO 只能接源型设备"
+    },
+    {
+      "prompt": "扩展模块 DIAG 红灯一直闪，所有通道灯也红",
+      "should_trigger": true,
+      "why": "缺 24V 供电的灯态"
+    },
+    {
+      "prompt": "ST30 和 SR30 的输入点有什么区别，哪些能接 5V",
+      "should_trigger": true,
+      "why": "5V 只有 ST 有"
+    },
+    {
+      "prompt": "推荐一款性价比高的机械键盘",
+      "should_trigger": false,
+      "why": "消费电子选购，与 PLC 无关"
+    },
+    {
+      "prompt": "Excel 里怎么合并两个工作表",
+      "should_trigger": false,
+      "why": "办公软件操作，与 PLC 无关"
+    },
+    {
+      "prompt": "手机充电越来越慢是什么原因",
+      "should_trigger": false,
+      "why": "手机使用问题，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么把手机照片传到电脑上",
+      "should_trigger": false,
+      "why": "文件传输问题，与 PLC 无关"
+    },
+    {
+      "prompt": "M40.0 编不过，是不是超出 M 区范围了",
+      "should_trigger": true,
+      "why": "M 区上限按固件分档"
+    },
+    {
+      "prompt": "LB100 在 V2.8 上能用吗",
+      "should_trigger": true,
+      "why": "L 区 64 字节与 1024 字节两档"
+    },
+    {
+      "prompt": "V3.0 的 L 区有多少字节",
+      "should_trigger": true,
+      "why": "V3.0 存储器范围表"
+    },
+    {
+      "prompt": "DB2 区在 V2 上怎么写不了",
+      "should_trigger": true,
+      "why": "DB2 仅 V3 支持"
+    },
+    {
+      "prompt": "AIW112 还有通道吗",
+      "should_trigger": true,
+      "why": "模拟量通道上限"
+    },
+    {
+      "prompt": "VD24574 写双字报错，是不是越过 V 区了",
+      "should_trigger": true,
+      "why": "宽度跨尾越界"
+    },
+    {
+      "prompt": "HC0 能不能按字读取",
+      "should_trigger": true,
+      "why": "HC 仅可作为双字寻址"
+    },
+    {
+      "prompt": "SR40 在 V2.8 和 V3.0 的 V 区分别是多大",
+      "should_trigger": true,
+      "why": "V 区按型号与固件两维"
+    },
+    {
+      "prompt": "今天天气怎么样",
+      "should_trigger": false,
+      "why": "闲聊，与 PLC 无关"
+    },
+    {
+      "prompt": "帮我翻译一句英文",
+      "should_trigger": false,
+      "why": "语言翻译，与 PLC 无关"
+    },
+    {
+      "prompt": "如何提高睡眠质量",
+      "should_trigger": false,
+      "why": "健康话题，与 PLC 无关"
+    },
+    {
+      "prompt": "怎么煮一杯手冲咖啡",
+      "should_trigger": false,
+      "why": "生活技能，与 PLC 无关"
+    },
+    {
+      "prompt": "手机打开 PLC 的网页是白屏，IP 能 ping 通但页面出不来",
+      "should_trigger": true,
+      "why": "Web 服务器只走 HTTPS 且激活后只能用固定 IP"
+    },
+    {
+      "prompt": "软件里找不到 Web 服务器向导，是不是版本不够",
+      "should_trigger": true,
+      "why": "软件与固件都要 V2.6 才有 Web 服务器"
+    },
+    {
+      "prompt": "网页上想强制一个输入点，监控表里配了 I0.0 改不了值",
+      "should_trigger": true,
+      "why": "I 区在 Web 监控表里只读，S 与 L 与 DB2 进不去"
+    },
+    {
+      "prompt": "Web 监控表最多能配几个，用户又能建几个",
+      "should_trigger": true,
+      "why": "监控表 3 个、用户 4 个、状态图 30 个地址"
+    },
+    {
+      "prompt": "监控表注释写了三百字，网页上只显示一半",
+      "should_trigger": true,
+      "why": "注释超 256 字节会被静默截断且不下载到 CPU"
+    },
+    {
+      "prompt": "网页只能打开简介和起始两页，其它页面点不动",
+      "should_trigger": true,
+      "why": "没建 Web 用户时只能访问这两页"
+    },
+    {
+      "prompt": "SMD1940 读到 0x10000000 是什么意思",
+      "should_trigger": true,
+      "why": "证书状态解码，缺少证书"
+    },
+    {
+      "prompt": "PLC 网页用手机打开一直转圈，电脑上正常",
+      "should_trigger": true,
+      "why": "浏览器最低版本与 HTTPS 证书"
+    },
+    {
+      "prompt": "帮我把这周的会议纪要整理成要点",
+      "should_trigger": false,
+      "why": "会议纪要，与 PLC 无关"
+    },
+    {
+      "prompt": "相机镜头进灰了怎么清理",
+      "should_trigger": false,
+      "why": "摄影器材，与 PLC 无关"
+    },
+    {
+      "prompt": "路由器桥接后网速变慢怎么排查",
+      "should_trigger": false,
+      "why": "家用网络，不是 PLC 网页"
+    },
+    {
+      "prompt": "Excel 工作表怎么锁定单元格",
+      "should_trigger": false,
+      "why": "表格软件保护单元格，不是 PLC 密码与权限"
+    },
+    {
+      "prompt": "帮我把这份 PDF 转成 Word",
+      "should_trigger": false,
+      "why": "格式转换，与 PLC 无关"
+    },
+    {
+      "prompt": "要求 5 ms 内响应，现场却要等三十几毫秒才动作",
+      "should_trigger": true,
+      "why": "三段响应时间总账，看卡在哪一段"
+    },
+    {
+      "prompt": "输入滤波已经调到最小了，响应还是慢",
+      "should_trigger": true,
+      "why": "滤波只是 A 段，B 段扫描与 C 段输出延时还要算"
+    },
+    {
+      "prompt": "扫描周期 10 ms，要求 3 ms 内输出动作怎么办",
+      "should_trigger": true,
+      "why": "要求比扫描周期短，只能立即输入输出或中断"
+    },
+    {
+      "prompt": "CPU 晶体管输出从 OFF 到 ON 到底几微秒",
+      "should_trigger": true,
+      "why": "只有 Q0.0~Q0.3 是 1.0/3.0 μs，其余点 50/200 μs"
+    },
+    {
+      "prompt": "继电器输出带电磁阀，抑制电路要不要加",
+      "should_trigger": true,
+      "why": "继电器未提供内部保护，抑制电路要跨接负载两端"
+    },
+    {
+      "prompt": "感性负载触点老是烧，是不是要加抑制回路",
+      "should_trigger": true,
+      "why": "输出抑制回路与触点寿命"
+    },
+    {
+      "prompt": "Q0.4 的输出延时跟 Q0.0 是不是不一样",
+      "should_trigger": true,
+      "why": "快点只到 Qa.3，Q0.4 是 50/200 μs"
+    },
+    {
+      "prompt": "模拟量输出的稳定时间要多久才准",
+      "should_trigger": true,
+      "why": "AQ 稳定时间按负载 300~2000 μs"
+    },
+    {
+      "prompt": "公司考勤打卡机坏了怎么修",
+      "should_trigger": false,
+      "why": "办公设备，与 PLC 响应时间无关"
+    },
+    {
+      "prompt": "打印机卡纸了怎么取出纸张",
+      "should_trigger": false,
+      "why": "办公设备，与 PLC 输出无关"
+    },
+    {
+      "prompt": "空调外机噪音大怎么处理",
+      "should_trigger": false,
+      "why": "家电检修，不是 PLC 负载与抑制回路"
+    },
+    {
+      "prompt": "手机充电越来越慢是怎么回事",
+      "should_trigger": false,
+      "why": "消费电子，不是 PLC 响应时间"
+    },
+    {
+      "prompt": "两段插补连不起来，第二条运动一来第一条就断了",
+      "should_trigger": true,
+      "why": "BufferMode 与 TransitionMode 的组合"
+    },
+    {
+      "prompt": "填了 Aborting 就报错，速度叠加到底能不能用",
+      "should_trigger": true,
+      "why": "TMStartVelocity 不能配 Aborting"
+    },
+    {
+      "prompt": "圆弧接直线怎么才能不停车",
+      "should_trigger": true,
+      "why": "Blending 压过过渡点"
+    },
+    {
+      "prompt": "急停之后还想接着排队走，结果后面几段都不执行",
+      "should_trigger": true,
+      "why": "GroupStop 后面不能接缓冲命令"
+    },
+    {
+      "prompt": "TransitionParam 填 200 行不行",
+      "should_trigger": true,
+      "why": "TransitionParam 有效范围 1~100"
+    },
+    {
+      "prompt": "轴组最多能缓冲几条运动指令",
+      "should_trigger": true,
+      "why": "每个轴组最多缓冲 8 条"
+    },
+    {
+      "prompt": "BlendingLow 和 BlendingHigh 到底有什么区别",
+      "should_trigger": true,
+      "why": "两个混合值的行为差异，官方两页说法不一"
+    },
+    {
+      "prompt": "V3.2 上找不到轴组的过渡模式管脚",
+      "should_trigger": true,
+      "why": "轴组要 V3.3 起"
+    },
+    {
+      "prompt": "跑步机履带跑偏了怎么调",
+      "should_trigger": false,
+      "why": "家用健身器材，与 PLC 轴组无关"
+    },
+    {
+      "prompt": "地铁早高峰太挤了有什么办法",
+      "should_trigger": false,
+      "why": "出行生活，与 PLC 无关"
+    },
+    {
+      "prompt": "电饭煲煮饭夹生是什么原因",
+      "should_trigger": false,
+      "why": "家电检修，与 PLC 无关"
+    },
+    {
+      "prompt": "咖啡机萃取压力上不去",
+      "should_trigger": false,
+      "why": "咖啡机维护，不是 PLC 运动控制"
+    },
+    {
+      "prompt": "清完程序输出还在动，比例阀停在半开",
+      "should_trigger": true,
+      "why": "选择性清除会让模拟量输出冻结在当前值"
+    },
+    {
+      "prompt": "清完 IP 没变，是不是没清干净",
+      "should_trigger": true,
+      "why": "清除不清 IP 地址与站名称"
+    },
+    {
+      "prompt": "替换值设了半天，清除之后就没了",
+      "should_trigger": true,
+      "why": "删系统块会连替换值与冻结信息一起删"
+    },
+    {
+      "prompt": "清程序之前要不要先停机",
+      "should_trigger": true,
+      "why": "清除要求 CPU 处于 STOP"
+    },
+    {
+      "prompt": "复位出厂跟清所有块有什么不一样",
+      "should_trigger": true,
+      "why": "复位出厂连特殊存储器一起复位"
+    },
+    {
+      "prompt": "清除 PLC 存储区会不会把时钟也清了",
+      "should_trigger": true,
+      "why": "清除不复位日时钟"
+    },
+    {
+      "prompt": "带载清程序会不会让接触器动作",
+      "should_trigger": true,
+      "why": "带载时数字量输出状态的更改会发到设备"
+    },
+    {
+      "prompt": "只删程序块保留系统块，模拟量输出会怎样",
+      "should_trigger": true,
+      "why": "选择性清除冻住模拟量输出"
+    },
+    {
+      "prompt": "冰箱结霜太厚了怎么除",
+      "should_trigger": false,
+      "why": "家电维护，与 PLC 清除无关"
+    },
+    {
+      "prompt": "洗衣机脱水时晃得厉害",
+      "should_trigger": false,
+      "why": "家电故障，与 PLC 无关"
+    },
+    {
+      "prompt": "雨伞骨架断了能修吗",
+      "should_trigger": false,
+      "why": "生活用品维修，与 PLC 无关"
+    },
+    {
+      "prompt": "窗台渗水怎么补漏",
+      "should_trigger": false,
+      "why": "房屋维修，与 PLC 无关"
+    },
+    {
+      "prompt": "FB 里放上升沿，实例变量该放 TEMP 还是 STATIC",
+      "should_trigger": true,
+      "why": "G2 功能块实例存储区：必须 STATIC，放 TEMP 每周期重建"
+    },
+    {
+      "prompt": "G2 的 R_TRIG 输出为什么一直是通的",
+      "should_trigger": true,
+      "why": "沿输出只在一个循环周期内；常通说明实例放错区"
+    },
+    {
+      "prompt": "CTU_DINT 计数永远到不了 PV",
+      "should_trigger": true,
+      "why": "实例放 TEMP 则 CV 每周期回 0"
+    },
+    {
+      "prompt": "IEC_TON 的 PT 填 1000 是 1 秒还是 10 秒",
+      "should_trigger": true,
+      "why": "IEC 定时器分辨率统一 1 ms，不按经典三档"
+    },
+    {
+      "prompt": "IEC_TONR 的 Q 断电了为什么还保持置位",
+      "should_trigger": true,
+      "why": "TONR 的 Q 在 IN 下降沿后仍保持，只有 RESET 能复位"
+    },
+    {
+      "prompt": "CTUD_DINT 加一次减一次怎么不动",
+      "should_trigger": true,
+      "why": "同一周期 CU 与 CD 都上升沿则 CV 保持不变"
+    },
+    {
+      "prompt": "CTD_DINT 减到 0 之后再给脉冲会怎样",
+      "should_trigger": true,
+      "why": "CTD 到 0 后 CD 不再影响，LOAD 等于 1 才装载"
+    },
+    {
+      "prompt": "G2 新指令在 V3.2 的 CPU 上有没有 IEC 定时器",
+      "should_trigger": true,
+      "why": "这八条指令要 V3.2 起，与轴组的 V3.3 不是一堵墙"
+    },
+    {
+      "prompt": "空调不制冷怎么加氟",
+      "should_trigger": false,
+      "why": "家电维修，与 PLC 无关"
+    },
+    {
+      "prompt": "路由器怎么设置端口转发",
+      "should_trigger": false,
+      "why": "网络设备配置，与 PLC 功能块无关"
+    },
+    {
+      "prompt": "手机电池不耐用怎么办",
+      "should_trigger": false,
+      "why": "消费电子，与 PLC 无关"
+    },
+    {
+      "prompt": "Git 怎么撤销上一次提交",
+      "should_trigger": false,
+      "why": "版本控制操作，与 PLC 无关"
+    },
+    {
+      "prompt": "圆弧走出来不圆，圆心该怎么填",
+      "should_trigger": true,
+      "why": "圆心法要 |d1-d2| 落在 T=R/200 以内"
+    },
+    {
+      "prompt": "MC_MoveCircularRelative 半径填了还是走大半圈",
+      "should_trigger": true,
+      "why": "半径法有 4 条路径，必须给 PathChoice"
+    },
+    {
+      "prompt": "PathChoice 到底填几",
+      "should_trigger": true,
+      "why": "半径法定圆弧要靠 PathChoice 选路径"
+    },
+    {
+      "prompt": "三点定圆弧，三点共线了会怎样",
+      "should_trigger": true,
+      "why": "经过点法三点共线则没有唯一的圆"
+    },
+    {
+      "prompt": "相对能走，绝对位置指令不走",
+      "should_trigger": true,
+      "why": "绝对位置指令多一条前置条件 Homed=1"
+    },
+    {
+      "prompt": "圆弧的加速度填 0 结果冲得最猛",
+      "should_trigger": true,
+      "why": "acc 小于 1e-5 会被调成轴组最大加速度"
+    },
+    {
+      "prompt": "PTO 轴组能不能走圆弧插补",
+      "should_trigger": true,
+      "why": "圆弧只支持 IRT 与虚轴轴组，不支持 PTO 轴组"
+    },
+    {
+      "prompt": "圆弧插补要 V3.2 还是 V3.3",
+      "should_trigger": true,
+      "why": "两条圆弧指令要 V3.3 起"
+    },
+    {
+      "prompt": "地球为什么是圆的",
+      "should_trigger": false,
+      "why": "天文常识，与 PLC 无关"
+    },
+    {
+      "prompt": "雨伞手柄松了怎么紧",
+      "should_trigger": false,
+      "why": "生活用品维修，与 PLC 无关"
+    },
+    {
+      "prompt": "圆珠笔不出油了怎么修",
+      "should_trigger": false,
+      "why": "文具维修，与 PLC 无关"
+    },
+    {
+      "prompt": "CAD 里圆弧倒角怎么画",
+      "should_trigger": false,
+      "why": "绘图软件操作，与 PLC 圆弧插补无关"
+    },
+    {
+      "prompt": "G2 齿轮同步从轴编号必须比主轴大吗",
+      "should_trigger": true,
+      "why": "GearIn 页明写从轴编号必须大于主轴编号"
+    },
+    {
+      "prompt": "MC_CamIn 的参考类型填 1 为什么要设滞后值",
+      "should_trigger": true,
+      "why": "参考类型 1 的非周期凸轮必须设滞后值，否则 EOP 误触发退出同步"
+    },
+    {
+      "prompt": "凸轮从轴是 PTO，偏移填了怎么没生效",
+      "should_trigger": true,
+      "why": "PTO 从轴上四个参数被静默丢掉"
+    },
+    {
+      "prompt": "主轴速度模式下齿轮同步报 1037 怎么回事",
+      "should_trigger": true,
+      "why": "速度模式必须把参考类型设成 1，否则 1037"
+    },
+    {
+      "prompt": "IRT 轴和 PTO 轴能不能做齿轮同步，中间加个虚轴行不行",
+      "should_trigger": true,
+      "why": "轴类型矩阵只有两格是「-」，串虚拟轴也绕不过去"
+    },
+    {
+      "prompt": "凸轮同步跑着自己退了，EOP 提前触发",
+      "should_trigger": true,
+      "why": "参考类型 1 的非周期凸轮没设滞后值"
+    },
+    {
+      "prompt": "MC_GearIn 和 MC_CamIn 主轴从轴的类型怎么配",
+      "should_trigger": true,
+      "why": "三行四列轴类型矩阵与参考类型分档"
+    },
+    {
+      "prompt": "编码器当主轴能带齿轮同步吗",
+      "should_trigger": true,
+      "why": "编码器只能当主轴，且参考类型只认 1"
+    },
+    {
+      "prompt": "自行车链条断了怎么接",
+      "should_trigger": false,
+      "why": "自行车维修，与 PLC 齿轮同步无关"
+    },
+    {
+      "prompt": "冰箱冷藏室结冰怎么办",
+      "should_trigger": false,
+      "why": "家电使用问题，与 PLC 无关"
+    },
+    {
+      "prompt": "相机的凸轮环松了怎么修",
+      "should_trigger": false,
+      "why": "相机机械件，与 PLC 电子凸轮无关"
+    },
+    {
+      "prompt": "汽车同步器坏了什么症状",
+      "should_trigger": false,
+      "why": "汽车变速箱，与 PLC 同步指令无关"
+    },
+    {
+      "prompt": "程序下进去了，就是不动作，输出点一个都没亮",
+      "should_trigger": true,
+      "why": "模糊：只给症状，不提 PLC 型号与指令",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "这个灯一直闪红的，是不是坏了",
+      "should_trigger": true,
+      "why": "模糊：灯与颜色的现象描述，没有错误码",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "数据过一会儿就自己变了，没人动它",
+      "should_trigger": true,
+      "why": "模糊：无主体、无地址",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "按了启动没反应，按停止倒是正常",
+      "should_trigger": true,
+      "why": "模糊：行为对比，无器件名",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "以前能跑，现在同一份程序跑不动了",
+      "should_trigger": true,
+      "why": "模糊：只说「变了」，不给变化点",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "读上来的数一会儿有一会儿没有",
+      "should_trigger": true,
+      "why": "模糊：间歇性故障，无通道号",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "刚接好的线，一送电就跳",
+      "should_trigger": true,
+      "why": "模糊：电气现象，无模块型号",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "屏上显示的和程序里算的对不上",
+      "should_trigger": true,
+      "why": "模糊：两个观测点不一致，无地址",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "这个块编译过了，下载又报错",
+      "should_trigger": true,
+      "why": "模糊：编译/下载分界，无错误码",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "换了台新的，一样的程序就是不动",
+      "should_trigger": true,
+      "why": "模糊：换硬件后失效，无订货号",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "S7-200 的 HSC 向导移植到 SMART 之后编码器读不到数了",
+      "should_trigger": true,
+      "why": "混问：经典 200 → SMART，HSC 向导差异",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "老程序里的 PLS 拿到 G2 上要不要改",
+      "should_trigger": true,
+      "why": "混问：经典 PLS 与 G2 的 PTO/轴组不是一层",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "经典 200 的 34 号中断到 SMART 上是哪个事件",
+      "should_trigger": true,
+      "why": "混问：中断事件号跨代重排",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "原来 S7-200 用 EM231 接热电偶，G2 上还能用吗",
+      "should_trigger": true,
+      "why": "混问：经典扩展模块与 G2 目录不是一套",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "S7-200 的 V 区偏移在 SMART 上要不要改",
+      "should_trigger": true,
+      "why": "混问：存储区编号跨代",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "以前用 S7-200 的自由口接扫码枪，SMART 上怎么弄",
+      "should_trigger": true,
+      "why": "混问：自由口跨代",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "S7-200 的超级电容保持时间在 SMART 上够不够",
+      "should_trigger": true,
+      "why": "混问：保持机制跨代",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "老项目用的 Micro/WIN，现在换 SMART 软件能直接打开吗",
+      "should_trigger": true,
+      "why": "混问：组态软件与工程格式跨代",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "S7-200 的 PID 向导和 SMART 的 PID 是一回事吗",
+      "should_trigger": true,
+      "why": "混问：同名功能两套实现",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "经典 200 的 0AA0 尾号和 SMART 的 0AA0 尾号是一回事吗",
+      "should_trigger": true,
+      "why": "混问：订货号尾号在不同代上含义不同",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "V3.2 升级到 V3.3 之后原来的轴组还能用吗",
+      "should_trigger": true,
+      "why": "混问：轴组在 V3.2 与 V3.3 上不是一回事",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "V3.2 能配 SR24 吗",
+      "should_trigger": true,
+      "why": "混问：SR24 是 V3.3 新增机型",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "升级 V3.3 后 IRT 轴组怎么配，以前只能做 PTO",
+      "should_trigger": true,
+      "why": "混问：IRT 轴组 V3.3 才支持",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "V3.2 的保持区 40K 在 V3.3 上还是 40 吗",
+      "should_trigger": true,
+      "why": "混问：SR24 的 40K 不能回填到 ST32",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "V3.3 的固件能不能降回 V3.2",
+      "should_trigger": true,
+      "why": "混问：V3.3 不能降级",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "同一台 ST32，V3.2 和 V3.3 的 PTO 轴数一样吗",
+      "should_trigger": true,
+      "why": "混问：跨代数字不可照搬",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "V3.3 新加的那几个扩展模块，V3.2 的 CPU 认不认",
+      "should_trigger": true,
+      "why": "混问：新型号随 V3.3 才有",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "V3.2 上配好的 IO 变量表，升 V3.3 后还在吗",
+      "should_trigger": true,
+      "why": "混问：变量表导入是 V3.3 功能",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "SR24 是继电器输出，那它能做 PTO 吗",
+      "should_trigger": true,
+      "why": "混问：机型与功能的交叉判断",
+      "group": "adversarial"
+    },
+    {
+      "prompt": "V3.3 的 ST32 和 SR24，保持区是不是都是 40K",
+      "should_trigger": true,
+      "why": "混问：两型号不能挂一条 profile",
+      "group": "adversarial"
+    }
+  ]
+}

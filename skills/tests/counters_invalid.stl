@@ -1,0 +1,6 @@
+Network 1
+LD     I0.0
+CTU    C256, 5
+CTU    C5, 40000
+CTD    C5, 4
+CTUD   C10, VB100

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "S7-200 SMART PLC skill",
+    "description": "Adds the smart200-learning skill to DeepSeek Harness: Siemens S7-200 SMART PLC learning and engineering — ladder logic, HSC, PTO/PWM motion, PID, Modbus, PROFINET, and offline local tools. Windows."
+  }
+}

@@ -1,0 +1,7 @@
+Network 1
+LD     I0.0
+CTU    C0, 100
+
+Network 2
+LD     I0.1
+CTD    C1, 32767

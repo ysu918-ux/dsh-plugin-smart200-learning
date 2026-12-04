@@ -1,0 +1,12 @@
+# DSH bundle patch: mount the bundled skill directory into the skill
+# registry with a dedicated skill-filesystem provider. `baseUrl` is the
+# profile include root supplied by the Loader; the !!js expression resolves
+# this installed bundle's own directory from there.
+- insert:
+    - id: smart200_learning_skill_filesystem
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: smart200_learning
+        includeDefaultRoots: false
+        customSkillDirs:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-plugin-smart200-learning/package.json')), 'skills')

@@ -1,0 +1,38 @@
+{
+  "name": "dsh-plugin-smart200-learning",
+  "version": "5.194.0",
+  "private": false,
+  "type": "module",
+  "description": "Adds the smart200-learning skill to DeepSeek Harness: Siemens S7-200 SMART PLC learning and engineering — ladder logic, HSC, PTO/PWM motion, PID, Modbus, PROFINET, and offline local tools. Windows.",
+  "keywords": [
+    "plc",
+    "dsh-plugin",
+    "dsh-skill",
+    "plc",
+    "siemens",
+    "s7-200-smart"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  }
+}

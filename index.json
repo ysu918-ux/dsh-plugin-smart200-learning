@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "title": {
+    "en": "S7-200 SMART PLC skill index",
+    "zh": "S7-200 SMART PLC 技能索引"
+  },
+  "description": {
+    "en": "Community index for dsh-plugin-smart200-learning.",
+    "zh": "dsh-plugin-smart200-learning 的社区索引。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-smart200-learning",
+      "title": "S7-200 SMART PLC skill",
+      "description": "Siemens S7-200 SMART PLC learning and engineering skill for DeepSeek Harness.",
+      "icon": "icons/dsh-plugin-smart200-learning.svg",
+      "author": "Community contributor",
+      "repository": {
+        "url": "https://github.com/ysu918-ux/dsh-plugin-smart200-learning"
+      },
+      "versions": [
+        {
+          "version": "5.194.0",
+          "publishTimestamp": 1796342400,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    }
+  ]
+}

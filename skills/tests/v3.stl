@@ -1,0 +1,8 @@
+Network 1
+LD     SM0.1
+ATCH   INT_5, 38
+ENI
+
+Network 2
+LD     I0.0
+TON    T500, *VD100

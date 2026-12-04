@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "verified_on": "2026-11-29",
+  "note": "官方页登记表。每一行是「一页官方资料」，不是「一条结论」——结论在 claims.jsonl 与 version_matrix.json 里，这里只登记页本身：URL、页面日期、抓取日期。为什么要单独一张表：断言、矩阵、参考页三处都在引用这些页，而「这页什么时候发的、我什么时候读的」没有任何地方记过，于是没人能回答「这条结论是不是过期了」。月度比对的做法见 references/version-matrix.md 第八节。",
+  "tags": {
+    "TECH": "不是官方页，指包内 references/official-techniques.md。出现在 source_id 的 | 后面表示「官方页 + 包内页」两处依据，不是第二个 URL。"
+  },
+  "sources": {
+    "S132": {
+      "title": "STEP 7-Micro/WIN SMART 软件下载",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_132.html",
+      "kind": "official-download",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：来自更早一轮核对。重抓时补 fetched_on。"
+    },
+    "S3778": {
+      "title": "S7-200 SMART V3.0 PLC 安全设置与访问级别",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_3778.html",
+      "kind": "official-text",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：来自更早一轮核对。"
+    },
+    "S3829": {
+      "title": "S7-200 SMART Trace 功能",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_3829.html",
+      "kind": "official-text",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：来自更早一轮核对。"
+    },
+    "S4026": {
+      "title": "S7-200 SMART G2 V3.1 新功能与迁移",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_4026.html",
+      "kind": "official-text",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：来自更早一轮核对。"
+    },
+    "S4050": {
+      "title": "S7-200 SMART G2 V3.2 新功能概述",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_4050.html",
+      "kind": "official-text",
+      "page_date": "2026-08-26",
+      "fetched_on": "2026-11-29",
+      "note": "关键分界页：明确写「不支持 IRT 轴组」。V3.2 的结论只能从这一页取，不许用 V3.3 页回填。"
+    },
+    "S4074": {
+      "title": "S7-200 SMART 运动控制资源",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_4074.html",
+      "kind": "official-text",
+      "page_date": "2026-04-09",
+      "fetched_on": "2026-11-29",
+      "note": "六个数（控制轴 16 / 物理可动轴 8 / PTO 5 / 虚拟 16 / 编码器 2 / PN IRT 8）与「不可相加」都在这一页。"
+    },
+    "S5149": {
+      "title": "S7-200 SMART 软件与固件兼容性",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5149.html",
+      "kind": "official-table",
+      "page_date": "2026-11-09",
+      "fetched_on": null,
+      "note": "兼容矩阵的机型与版本上限来自这一页。抓取日期未记录。"
+    },
+    "S5485": {
+      "title": "S7-200 SMART V2.8 / V3.0 / G2 V3.2 硬件对比",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5485.html",
+      "kind": "official-table",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：来自更早一轮核对。"
+    },
+    "S5589": {
+      "title": "S7-200 SMART G2 PROFINET 通信移植",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5589.html",
+      "kind": "official-text",
+      "page_date": "2026-09-30",
+      "fetched_on": null,
+      "note": "G2 V3.2 可接 10 台 IO 设备的口径来自这一页（S567 只写 V2 的 8 台）。抓取日期未记录。"
+    },
+    "S5619": {
+      "title": "S7-200 SMART G2 V3.3 新功能概述",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5619.html",
+      "kind": "official-text",
+      "page_date": "2026-10-27",
+      "fetched_on": "2026-11-29",
+      "note": "IRT 轴组自 V3.3 起支持、仅笛卡尔、2D/3D 直线与圆弧插补，都出自这一页。"
+    },
+    "S5620": {
+      "title": "S7-200 SMART G2 V3.3 SR24 技术参数",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5620.html",
+      "kind": "official-text",
+      "page_date": "2026-10-27",
+      "fetched_on": "2026-11-29",
+      "note": "SR24 的逐项参数（保持区 40 KB / V 区 100 KB / 程序 120 KB / 16 DI 8 继电器 DO / HSC 8×200 kHz / PID 16 路 / 扩展 16 个）。末尾原话「ST32 V3.3 版本技术参数请参考 V3.2」——所以 ST32 的保持区在 V3.3 上仍是 null。"
+    },
+    "S5663": {
+      "title": "S7-200 SMART G2 运动控制轴组组态",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5663.html",
+      "kind": "official-text",
+      "page_date": "2026-10-28",
+      "fetched_on": "2026-11-29",
+      "note": "四条硬规则（最多 2 组、只支持线性轴且单位一致、PTO 与 IRT 不能同组、PTO 组不支持辅助轴）出自这一页。此前 version_matrix.json 的 sources 里漏了它，`version_check --feature irt_axis_group` 因此只显示 S4050/S5619 两个来源。"
+    },
+    "S567": {
+      "title": "S7-200 SMART PROFINET 通信",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_567.html",
+      "kind": "official-text",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "V2 的 8 台 IO 设备与「PROFINET 不是 V3 新增功能」出自这一页。抓取日期未记录。"
+    },
+    "TECH": {
+      "title": "包内官方专题核实记录（保持区上限、PID 回路数等）",
+      "url": "references/official-techniques.md",
+      "kind": "local-page",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "不是官方页：url 是包内相对路径。source_id 写成 `S5620|TECH` 表示「官方参数页 + 包内核实记录」两处依据合起来才成立（如 SR24 不能做 PTO：官方只写继电器 1 Hz，推出结论要靠这一页）。"
+    },
+    "S94": {
+      "title": "S7-200 SMART V2.8 版本新增加功能",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_94.html",
+      "kind": "official-text",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：V2.8 相关结论来自更早一轮核对（references/pid-check.md 引过同一页）。重抓时补 fetched_on。"
+    },
+    "S465": {
+      "title": "S7-200 SMART PID 功能介绍",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_465.html",
+      "kind": "official-text",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：同一轮核对。这页给的是「V2.8 及以上 16 个、低于 V2.8 8 个」的门槛句。"
+    },
+    "S_HSC": {
+      "title": "S7-200 SMART 高速计数器",
+      "url": "https://www.ad.siemens.com.cn/productportal/Prods/s7-200-smart-portal/200SmartTop/function/hsc/HSC.htm",
+      "kind": "official-text",
+      "page_date": null,
+      "fetched_on": null,
+      "note": "抓取日期未记录：HSC 路数/频率表来自更早一轮核对（references/hsc-check.md 引同一页）。重抓时补 fetched_on。"
+    },
+    "S5486": {
+      "title": "S7-200 SMART G2 PID 移植（传统 8 路 / G2 16 路）",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_5486.html",
+      "kind": "official-text",
+      "page_date": "2026-07-31",
+      "fetched_on": null,
+      "note": "页内标题未逐字记录；本包的逐字原文摘录在 scripts/g2_pid_port_check.py 头部（含页日期 2026-07-31）。这一页是 G2 的 16 路 PID 的出处，不是 SR24 那页。"
+    },
+    "S134": {
+      "title": "通过软件更新固件",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_134.html",
+      "kind": "official-text",
+      "page_date": "2026-01-04",
+      "fetched_on": null,
+      "note": "CR40/CR60 固件只到 V2.2 的依据。抓取日期未记录：引自更早一轮核对，重抓时补 fetched_on。"
+    }
+  }
+}

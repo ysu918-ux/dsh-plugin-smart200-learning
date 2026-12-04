@@ -1,0 +1,12 @@
+Network 1
+LD     SM0.1
+ATCH   INT_0, 10
+ENI
+
+Network 2
+LD     I0.0
+TON    T37, 10
+
+Network 3
+LD     I0.1
+TONR   T7, 100

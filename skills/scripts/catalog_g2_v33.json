@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "fw": "V3.3",
+  "family": "g2",
+  "extends": "catalog_g2_v32.json",
+  "source_id": "S5619",
+  "source_url": "https://www.ad.siemens.com.cn/download/materialaggregation_5619.html",
+  "page_date": "2026-10-27",
+  "note": "G2 V3.3 在 V3.2 的 9 个型号上新增 8 款扩展模块/信号板（V3.2 目录全部保留）。SB AQ01 不在 S5619 新增清单里，未证实，不收。",
+  "modules": {
+    "AE01": {"kind": "SB", "di": 0, "do": 0, "do_type": null, "ai_ui": 1, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-5AE01-0AA1", "desc": "1 点模拟量输入（信号板）", "claim_id": "hw.sb_ae01"},
+    "BA01": {"kind": "SB", "di": 0, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-5BA01-0AA1", "desc": "电池板（不占 I/O 点数）", "claim_id": "hw.sb_ba01"},
+    "DT08": {"kind": "EM", "di": 0, "do": 8, "do_type": "transistor", "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-2DT08-0AA1", "desc": "8 点晶体管型数字量输出", "claim_id": "hw.em_dt08"},
+    "DE08": {"kind": "EM", "di": 8, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-2DE08-0AA1", "desc": "8 点数字量输入", "claim_id": "hw.em_de08"},
+    "AM03": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 2, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 1, "order": "6ES7288-3AM03-0AA1", "desc": "2 点模拟量输入 / 1 点模拟量输出", "claim_id": "hw.em_am03"},
+    "AQ02": {"kind": "EM", "di": 0, "do": 0, "do_type": null, "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 2, "order": "6ES7288-3AQ02-0AA1", "desc": "2 点模拟量输出", "claim_id": "hw.em_aq02"},
+    "DT16": {"kind": "EM", "di": 8, "do": 8, "do_type": "transistor", "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-2DT16-0AA1", "desc": "8 点数字量输入 / 8 点晶体管型数字量输出", "claim_id": "hw.em_dt16"},
+    "DR08": {"kind": "EM", "di": 0, "do": 8, "do_type": "relay", "ai_ui": 0, "ai_rtd": 0, "ai_tc": 0, "aq_ui": 0, "order": "6ES7288-2DR08-0AA1", "desc": "8 点继电器型数字量输出", "claim_id": "hw.em_dr08"}
+  }
+}

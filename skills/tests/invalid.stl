@@ -1,0 +1,12 @@
+Network 1
+LD     I0.0
+TON    T7, VB100
+TOF    T7, 10
+TON    T37, 5
+TON    T37, 6
+
+Network 2
+LD     SM0.0
+ATCH   INT_200, 35
+DISI
+MOVB   VD100, VB200

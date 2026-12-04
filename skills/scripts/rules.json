@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "project": "smart200-lint",
+    "version": "0.6.1",
+    "date": "2026-11-27",
+    "input": "Micro/WIN SMART STL/AWL plain text (UTF-8) or exported AWL block (ANSI/GBK, CRLF)",
+    "engine_crosscheck": "4/4 base cases + 3/3 M001 cases consistent with POU_IsValidNet via isolated engine instance; COMPILE unavailable on this host (compile=00000000); see README section 7, tests/crosscheck_engine.py and tests/m001_engine_check.py",
+    "real_project_sweep": "real_project_sweep.py scans D:/PLC copies read-only; 25/25 projects exported via isolated engine instances; pre-fix baseline 347 diagnostics (G002=341 from standard mnemonics EU/LPS/LRD/LPP/MOVB/VAR-decls etc); 0.4.0 extends known set + filters decls; G002 noise removed; NETR/NETW absent in scanned sample but M001 verified against engine truth",
+    "cli_frontend": "smart200ctl.py 0.5.0: lint subcommand is pure CLI; export/check are CLI front end over isolated MWSmart.exe processes with WinEvent+polling window hiding; FINAL visible windows=0 but startup flash can still occur; private desktop lpDesktop proved ineffective on MWSmart; see README section 9",
+    "not_supported": [
+      ".smart/.smartV3 binary",
+      "LAD graphical source",
+      "official compiler equivalence",
+      "PLC write/download/start-stop/force"
+    ],
+    "v32_new_instructions": "G2 V3.2 新增 R_TRIG/F_TRIG/CTU_DINT/CTD_DINT/CTUD_DINT/IEC_TON/IEC_TOF/IEC_TONR 已纳入已知助记符集，只识别不立操作数规则（操作数形式未经引擎逐条核实）；依据官方《S7-200 SMART G2 V3.2 新功能概述》2026-08-26"
+  },
+  "sources": [
+    {
+      "id": "SRC-TIMER",
+      "title": "定时器指令-SIMATIC S7-200 SMART编程指令",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_439.html",
+      "date": "2026-01-16",
+      "evidence": [
+        "S7-200 SMART V2.8及以下版本提供了256 个可供使用的定时器，即用户可用的定时器号为T0-T255。S7-200 SMART V3.0版本提供了512 个可供使用的定时器，即用户可用的定时器号为T0-T511。",
+        "同一个定时器编号不能同时用于 TON 和 TOF 定时器。",
+        "100 ms：100ms分辨率的定时器，定时器位和当前值在指令执行时刷新。因此为了保证正确的定时值，要确保在一个程序扫描周期中，只执行一次100ms定时器指令。",
+        "PT：INT；IW、QW、VW、MW、SMW、SW、T、C、LW、AC、AIW、*VD、*LD、*AC、常数",
+        "在使能输入 IN 接通时开始计时。当前值等于或大于预设时间时，定时器位接通。",
+        "要确保最小时间间隔，请将预设值 (PV) 增大 1。例如：使用 100 ms 定时器时，为确保最小时间间隔至少为 2100 ms，则将 PV 设置为22。",
+        "这种情况往往是调用的定时器号与定时器类型不配合造成的。参见上面的表格，如T7只能用作TONR，而不能用于TON或TOF。",
+        "一个在内部使用了定时器或计数器的子程序，在同一扫描周期被调用了多次 ... 则定时器或者计数器资源会因重叠使用而相互影响"
+      ]
+    },
+    {
+      "id": "SRC-INT",
+      "title": "中断指令及其例程-SIMATIC S7-200 SMART编程指令",
+      "url": "https://www.ad.siemens.com.cn/productportal/Prods/s7-200-smart-portal/200SmartTop/programming/Interrupt.html",
+      "date": "2026-01-16",
+      "evidence": [
+        "ATCH：中断连接，连接某中断事件所要调用的程序段。",
+        "DISI：全局禁止中断，禁止处理中断服务程序，但中断事件仍然会排队等候。",
+        "CLR_EVNT：清空中断队列。",
+        "INT：BYTE；常数：中断例程编号（0 到 127）",
+        "EVNT：BYTE；常数：中断事件编号（CPU CR40：0-13、16-18、21-23、27、28 和 32；CPU SR20、SR40、ST40、SR60、ST60：0-13、16-18、21-28、32和 35-38）",
+        "初始化中断程序只需调用一次，因此用SM0.1作为条件。"
+      ]
+    },
+    {
+      "id": "SRC-CT",
+      "title": "计数器指令-SIMATIC S7-200 SMART编程指令",
+      "url": "https://www.ad.siemens.com.cn/productportal/Prods/s7-200-smart-portal/200SmartTop/programming/Counter.html",
+      "date": "2024-01-10",
+      "evidence": [
+        "S7-200 SMART 指令提供了下述三种类型的计数器：CTU 增计数器；CTD 减计数器；CTUD 增/减计数器。",
+        "Cxx WORD 常数（C0 到 C255）",
+        "PV INT：IW、QW、VW、MW、SMW、SW、LW、T、C、AC、AIW、*VD、*LD、*AC、常数",
+        "由于每个计数器有一个当前值，因此请勿将同一计数器编号分配给多个计数器。（编号相同的加计数器、加/减计数器和减计数器会访问相同的当前值）",
+        "计数器计数范围为0～32767。计数器号不能重复使用。",
+        "CTU：当前值 >= 预设值时，计数器位接通；CTUD：当前值 >= 预设值时，计数器位接通；CTD：当前值 = 0 时，计数器位接通。",
+        "当子程序在同一周期内被多次调用时，不能使用上升沿、下降沿、定时器和计数器。"
+      ]
+    },
+    {
+      "id": "SRC-TIMER-OPT",
+      "title": "优化使用定时器-SIMATIC S7-200 SMART编程指令",
+      "url": "https://www.ad.siemens.com.cn/download/materialaggregation_440.html",
+      "date": "2026-01-16",
+      "evidence": [
+        "S7-200 SMART 子程序多次调用时不能使用定时器。",
+        "用户也可以使用BGN_ITIME和CAL_ITIME指令，可实现对位信号的计时功能。",
+        "双字毫秒值的最大计时间隔为 2 的 32 次方或 49.7 天。"
+      ]
+    },
+    {
+      "id": "SRC-MCP-ENGINE",
+      "title": "smart200_mcp/stlcheck.py 引擎实测集合（非官方正文，二手实测证据）",
+      "url": "local://smart200_mcp/stlcheck.py",
+      "date": "2026-08-25 (upstream engine note)",
+      "evidence": [
+        "_NOT_IN_SMART: NETR 是 S7-200 的 PPI 网络读，SMART 没有；以太网 S7 通信请改用 GET（单操作数：GET VB780）",
+        "_NOT_IN_SMART: NETW 是 S7-200 的 PPI 网络写，SMART 没有；以太网 S7 通信请改用 PUT（单操作数：PUT VB800）",
+        "收录标准（上游原文）：必须是引擎实测判定为无效网络的；2026-08-25 实测 22 条",
+        "_LOGIC_ONLY 合法助记符：EU ED LPS LRD LPP OLD ALD NOT AI OI ANI ONI A O AN ON",
+        "_STANDALONE 独立指令：NEXT LBL MEND END LSCR SCRE"
+      ],
+      "caveat": "该来源为第三方 MCP 包内的实测笔记，非西门子官方正文；已用本机引擎 POU_IsValidNet 一手复核（tests/m001_engine_check.py：NETR/NETW 判无效 invalid=[1]、GET 对照有效，3/3 一致），仍不声称这是西门子官方文字结论。"
+    }
+  ],
+  "timer_ranges": {
+    "v2": {
+      "tonr": "0-31,64-95",
+      "ton_tof": "32-63,96-255",
+      "ms100_ton_tof": "5-31,37-63,69-95,101-255"
+    },
+    "v3": {
+      "tonr": "0-31,64-95,256-261,268-291,316-413",
+      "ton_tof": "32-63,96-255,262-267,292-315,414-511",
+      "ms100_ton_tof": "5-31,37-63,69-95,101-255,316-413"
+    }
+  },
+  "event_ranges": {
+    "cr40": "0-13,16-18,21-23,27-28,32",
+    "sr_st": "0-13,16-18,21-28,32,35-38"
+  },
+  "counter_range": "0-255",
+  "counter_pv_max_constant": 32767,
+  "rules": [
+    {
+      "id": "T001",
+      "severity": "ERROR",
+      "kind": "timer_type_range",
+      "source": "SRC-TIMER"
+    },
+    {
+      "id": "T002",
+      "severity": "ERROR",
+      "kind": "ton_tof_conflict",
+      "source": "SRC-TIMER"
+    },
+    {
+      "id": "T003",
+      "severity": "WARN",
+      "kind": "timer_100ms_repeat",
+      "source": "SRC-TIMER"
+    },
+    {
+      "id": "T004",
+      "severity": "ERROR",
+      "kind": "pt_operand",
+      "source": "SRC-TIMER"
+    },
+    {
+      "id": "T005",
+      "severity": "INFO",
+      "kind": "timer_pt_zero",
+      "source": "SRC-TIMER"
+    },
+    {
+      "id": "C001",
+      "severity": "ERROR",
+      "kind": "counter_number_range",
+      "source": "SRC-CT"
+    },
+    {
+      "id": "C002",
+      "severity": "ERROR",
+      "kind": "counter_number_reuse",
+      "source": "SRC-CT"
+    },
+    {
+      "id": "C003",
+      "severity": "ERROR",
+      "kind": "counter_pv_operand",
+      "source": "SRC-CT"
+    },
+    {
+      "id": "C004",
+      "severity": "ERROR",
+      "kind": "counter_pv_constant_range",
+      "source": "SRC-CT"
+    },
+    {
+      "id": "C005",
+      "severity": "INFO",
+      "kind": "counter_pv_zero",
+      "source": "SRC-CT"
+    },
+    {
+      "id": "I001",
+      "severity": "ERROR",
+      "kind": "atch_event_range",
+      "source": "SRC-INT"
+    },
+    {
+      "id": "I002",
+      "severity": "ERROR",
+      "kind": "int_routine_range",
+      "source": "SRC-INT"
+    },
+    {
+      "id": "I003",
+      "severity": "WARN",
+      "kind": "init_once_sm01",
+      "source": "SRC-INT"
+    },
+    {
+      "id": "I004",
+      "severity": "INFO",
+      "kind": "disi_no_clear",
+      "source": "SRC-INT"
+    },
+    {
+      "id": "G001",
+      "severity": "WARN",
+      "kind": "call_repeat",
+      "source": "SRC-TIMER"
+    },
+    {
+      "id": "G002",
+      "severity": "INFO",
+      "kind": "unknown_mnemonic",
+      "source": "SCOPE"
+    },
+    {
+      "id": "G003",
+      "severity": "INFO",
+      "kind": "multi_call_timer_alternative",
+      "source": "SRC-TIMER-OPT"
+    },
+    {
+      "id": "M001",
+      "severity": "ERROR",
+      "kind": "classic_s7_200_only_mnemonic",
+      "source": "SRC-MCP-ENGINE"
+    }
+  ],
+  "classic_only_mnemonics": {
+    "NETR": "经典 S7-200 的 PPI 网络读，S7-200 SMART 没有；以太网 S7 通信改用 GET",
+    "NETW": "经典 S7-200 的 PPI 网络写，S7-200 SMART 没有；以太网 S7 通信改用 PUT"
+  },
+  "pt_pattern": "^(?:IW|QW|VW|MW|SMW|SW|LW|AIW)\\d+|T\\d+|C\\d+|AC[0-3]|\\*(?:VD|LD|AC)\\d+|-?\\d+$"
+}
